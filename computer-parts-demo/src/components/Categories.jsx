@@ -14,10 +14,10 @@ export default function Categories() {
     <section id="categories" className="py-20" aria-labelledby="categories-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <h2 id="categories-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 id="categories-heading" className="text-3xl font-bold tracking-tight text-gray-700 sm:text-4xl">
             Shop by Category
           </h2>
-          <p className="mt-3 text-gray-400">
+          <p className="mt-3 text-gray-800">
             Find exactly what you need for your build
           </p>
         </div>
@@ -33,11 +33,11 @@ export default function Categories() {
               >
                 <div className="flex items-center gap-4">
                   <div className="rounded-xl bg-gray-800/50 p-3">
-                    <Icon className="h-6 w-6 text-gray-300" aria-hidden="true" />
+                    <Icon className="h-6 w-6 text-gray-700" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white">{cat.name}</h3>
-                    <p className="text-sm text-gray-400">{cat.count} products</p>
+                    <h3 className="font-semibold text-gray-700">{cat.name}</h3>
+                    <p className="text-sm text-gray-800">{cat.count} products</p>
                   </div>
                 </div>
                 <span
