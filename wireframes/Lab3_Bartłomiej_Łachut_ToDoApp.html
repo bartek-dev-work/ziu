@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab3_ToDoApp Hi-fi Prototype — Bartłomiej Łachut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== COLOR TOKENS — LIGHT MODE ===== */
+    :root, [data-theme="light"] {
+      --color-primary-default: #1E40AF;
+      --color-primary-hover: #1E3A8A;
+      --color-surface-background: #FFFFFF;
+      --color-surface-card: #F8FAFC;
+      --color-text-primary: #111827;
+      --color-text-secondary: #6B7280;
+      --color-semantic-error: #DC2626;
+      --color-semantic-success: #059669;
+      --color-border-default: #D1D5DB;
+      --color-surface-input: #F9FAFB;
+      --color-text-on-primary: #FFFFFF;
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ===== COLOR TOKENS — DARK MODE ===== */
+    [data-theme="dark"] {
+      --color-primary-default: #60A5FA;
+      --color-primary-hover: #93C5FD;
+      --color-surface-background: #0F172A;
+      --color-surface-card: #1E293B;
+      --color-text-primary: #F9FAFB;
+      --color-text-secondary: #9CA3AF;
+      --color-semantic-error: #F87171;
+      --color-semantic-success: #34D399;
+      --color-border-default: #374151;
+      --color-surface-input: #1E293B;
+      --color-text-on-primary: #0F172A;
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-hover: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    /* ===== TYPOGRAPHY SCALE ===== */
+    body { font-family: 'Inter', sans-serif; background: #E5E7EB; color: var(--color-text-primary); }
+    .h1 { font-size: 40px; font-weight: 700; line-height: 120%; }
+    .h2 { font-size: 32px; font-weight: 700; line-height: 125%; }
+    .h3 { font-size: 24px; font-weight: 600; line-height: 130%; }
+    .h4 { font-size: 20px; font-weight: 600; line-height: 135%; }
+    .h5 { font-size: 16px; font-weight: 600; line-height: 140%; }
+    .h6 { font-size: 14px; font-weight: 600; line-height: 140%; }
+    .body1 { font-size: 16px; font-weight: 400; line-height: 150%; }
+    .body2 { font-size: 14px; font-weight: 400; line-height: 150%; }
+    .caption { font-size: 12px; font-weight: 400; line-height: 160%; }
+
+    /* ===== FRAME CONTAINERS ===== */
+    .frame { width: 1440px; background: var(--color-surface-background); margin: 40px auto; position: relative; overflow: hidden; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+    .frame-label { font-size: 16px; font-weight: 700; color: #374151; margin: 60px auto 12px; width: 1440px; }
+    .frame-mobile { width: 375px; background: var(--color-surface-background); margin: 40px auto; position: relative; overflow: hidden; border-radius: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.15); }
+    .frame-mobile-label { font-size: 16px; font-weight: 700; color: #374151; margin: 60px auto 12px; width: 375px; }
+
+    /* ===== BUTTON — 5 VARIANTS × 3 SIZES ===== */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s ease; text-decoration: none; }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+    .btn-md { height: 40px; padding: 0 20px; font-size: 14px; }
+    .btn-lg { height: 48px; padding: 0 24px; font-size: 16px; }
+    .btn-primary { background: var(--color-primary-default); color: var(--color-text-on-primary); }
+    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,64,175,0.3); }
+    .btn-primary:active { transform: translateY(0); box-shadow: none; }
+    .btn-secondary { background: transparent; color: var(--color-primary-default); border: 1.5px solid var(--color-primary-default); }
+    .btn-secondary:hover { background: rgba(30,64,175,0.08); }
+    .btn-ghost { background: transparent; color: var(--color-text-secondary); border: 1.5px solid transparent; }
+    .btn-ghost:hover { background: rgba(107,114,128,0.1); color: var(--color-text-primary); }
+    .btn-danger { background: var(--color-semantic-error); color: #FFFFFF; }
+    .btn-danger:hover { filter: brightness(0.9); transform: translateY(-1px); }
+    .btn-disabled { background: var(--color-border-default); color: var(--color-text-secondary); opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+    .btn .material-symbols-rounded { font-size: 20px; }
+
+    /* ===== INPUT — 4 STATES ===== */
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-label { font-size: 16px; font-weight: 600; line-height: 140%; color: var(--color-text-primary); }
+    .input-field { width: 100%; height: 44px; padding: 0 16px; background: var(--color-surface-input); border: 1px solid var(--color-border-default); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 150%; color: var(--color-text-primary); transition: all 0.2s ease; outline: none; }
+    .input-field::placeholder { color: var(--color-text-secondary); }
+    .input-field:focus { border-color: var(--color-primary-default); border-width: 2px; box-shadow: 0 0 0 3px rgba(30,64,175,0.15); }
+    .input-field.state-error { border-color: var(--color-semantic-error); border-width: 2px; }
+    .input-field.state-error:focus { box-shadow: 0 0 0 3px rgba(220,38,38,0.15); }
+    .input-field.state-disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; background: var(--color-border-default); }
+    .input-field.state-focused { border-color: var(--color-primary-default); border-width: 2px; box-shadow: 0 0 0 3px rgba(30,64,175,0.15); }
+    .input-helper { font-size: 12px; line-height: 160%; color: var(--color-text-secondary); display: flex; align-items: center; gap: 4px; }
+    .input-helper.error { color: var(--color-semantic-error); }
+    .input-helper .material-symbols-rounded { font-size: 16px; }
+
+    /* ===== CARD COMPONENT ===== */
+    .card-component { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--color-surface-card); border-radius: 12px; box-shadow: var(--shadow-card); transition: all 0.25s ease; overflow: hidden; }
+    .card-component:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+    .card-image { width: 100%; height: 160px; background: linear-gradient(135deg, var(--color-primary-default) 0%, rgba(30,64,175,0.6) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .card-image .material-symbols-rounded { font-size: 48px; color: #FFFFFF; }
+    .card-title { font-size: 24px; font-weight: 600; line-height: 130%; color: var(--color-text-primary); }
+    .card-body { font-size: 14px; font-weight: 400; line-height: 150%; color: var(--color-text-secondary); }
+    .card-footer { display: flex; gap: 8px; margin-top: 4px; }
+
+    /* ===== NAVBAR ===== */
+    .navbar { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 80px; border-bottom: 1px solid var(--color-border-default); background: var(--color-surface-background); }
+    .nav-left { display: flex; align-items: center; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--color-primary-default); }
+    .nav-logo .material-symbols-rounded { font-size: 28px; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-link { font-size: 14px; color: var(--color-text-secondary); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--color-primary-default); font-weight: 600; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--color-primary-default); display: flex; align-items: center; justify-content: center; color: var(--color-text-on-primary); font-size: 14px; font-weight: 700; }
+
+    /* ===== HERO ===== */
+    .hero { padding: 64px 80px; }
+    .hero-content { max-width: 640px; }
+    .hero .h1 { color: var(--color-text-primary); margin-bottom: 16px; }
+    .hero .body1 { color: var(--color-text-secondary); margin-bottom: 32px; }
+
+    /* ===== CARDS GRID ===== */
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 80px 48px; }
+    .section-header { padding: 0 80px; margin-bottom: 24px; }
+
+    /* ===== FOOTER ===== */
+    .footer { padding: 32px 80px; border-top: 1px solid var(--color-border-default); background: var(--color-surface-card); display: flex; justify-content: space-between; align-items: center; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-link { font-size: 14px; color: var(--color-text-secondary); text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: var(--color-primary-default); }
+
+    /* ===== BADGES ===== */
+    .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+    .badge-primary { background: rgba(30,64,175,0.1); color: var(--color-primary-default); }
+    .badge-success { background: rgba(5,150,105,0.1); color: var(--color-semantic-success); }
+    .badge-error { background: rgba(220,38,38,0.1); color: var(--color-semantic-error); }
+
+    /* ===== SIDEBAR LAYOUT (Screen 3) ===== */
+    .sidebar-layout { display: flex; min-height: 836px; }
+    .sidebar-nav { width: 260px; padding: 24px 16px; border-right: 1px solid var(--color-border-default); background: var(--color-surface-background); display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; font-size: 14px; color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s; }
+    .sidebar-nav-item:hover { background: var(--color-surface-card); }
+    .sidebar-nav-item.active { background: rgba(30,64,175,0.08); color: var(--color-primary-default); font-weight: 600; }
+    .sidebar-nav-item .material-symbols-rounded { font-size: 22px; }
+    .main-content { flex: 1; padding: 32px 48px; overflow-y: auto; }
+
+    /* ===== PROFILE ===== */
+    .profile-header { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+    .profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--color-primary-default); display: flex; align-items: center; justify-content: center; color: var(--color-text-on-primary); font-size: 32px; font-weight: 700; }
+    .profile-info { display: flex; flex-direction: column; gap: 4px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-card { padding: 20px; background: var(--color-surface-card); border-radius: 12px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 8px; transition: all 0.25s ease; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .stat-value { font-size: 32px; font-weight: 700; color: var(--color-primary-default); }
+    .stat-label { font-size: 14px; color: var(--color-text-secondary); }
+    .action-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 32px; }
+    .action-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+    .action-item:hover { background: var(--color-surface-card); }
+    .action-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(30,64,175,0.08); display: flex; align-items: center; justify-content: center; color: var(--color-primary-default); }
+    .action-text { flex: 1; }
+    .action-arrow { color: var(--color-text-secondary); }
+
+    /* ===== TOGGLE SWITCH ===== */
+    .toggle-switch { width: 48px; height: 26px; border-radius: 13px; background: var(--color-border-default); position: relative; cursor: pointer; transition: background 0.3s ease; flex-shrink: 0; }
+    .toggle-switch.active { background: var(--color-primary-default); }
+    .toggle-knob { width: 22px; height: 22px; border-radius: 50%; background: white; position: absolute; top: 2px; left: 2px; transition: transform 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .toggle-switch.active .toggle-knob { transform: translateX(22px); }
+
+    /* ===== CHECKBOX ===== */
+    .checkbox-wrapper { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .custom-checkbox { width: 20px; height: 20px; border: 2px solid var(--color-border-default); border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+    .checkbox-wrapper:focus-within .custom-checkbox { box-shadow: 0 0 0 3px rgba(30,64,175,0.3); }
+    .custom-checkbox.checked { background: var(--color-primary-default); border-color: var(--color-primary-default); }
+    .custom-checkbox .material-symbols-rounded { font-size: 16px; color: white; }
+
+    /* ===== FORM LAYOUT (Screen 2) ===== */
+    .form-container { max-width: 480px; margin: 0 auto; padding: 48px 24px; }
+    .form-header { margin-bottom: 32px; }
+    .form-header .h2 { color: var(--color-text-primary); margin-bottom: 8px; }
+    .form-header .body2 { color: var(--color-text-secondary); }
+    .form-fields { display: flex; flex-direction: column; gap: 20px; }
+    .form-actions { display: flex; gap: 16px; margin-top: 24px; }
+
+    /* ===== ANIMATIONS / MICRO-INTERACTIONS ===== */
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+    @keyframes fadeInDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes slideInRight { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+    .shake { animation: shake 0.4s ease; }
+    .fade-in-down { animation: fadeInDown 0.3s ease forwards; }
+    .slide-in { animation: slideInRight 0.4s ease forwards; }
+
+    /* ===== SHOWCASE ===== */
+    .showcase { width: 1440px; margin: 40px auto; padding: 48px 80px; background: var(--color-surface-background); border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+    .showcase-title { font-size: 32px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 40px; }
+    .showcase-section { margin-bottom: 48px; }
+    .showcase-section-title { font-size: 14px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border-default); }
+    .showcase-row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .showcase-item { display: flex; flex-direction: column; gap: 8px; }
+    .showcase-item-label { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Color swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .swatch { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .swatch-color { height: 64px; }
+    .swatch-info { padding: 10px 12px; background: var(--color-surface-card); }
+    .swatch-name { font-size: 12px; font-weight: 600; color: var(--color-text-primary); }
+    .swatch-hex { font-size: 11px; color: var(--color-text-secondary); font-family: monospace; }
+
+    /* Typography preview */
+    .type-preview { display: flex; flex-direction: column; gap: 16px; }
+    .type-row { display: flex; align-items: baseline; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--color-border-default); }
+    .type-meta { width: 200px; flex-shrink: 0; font-size: 12px; color: var(--color-text-secondary); font-family: monospace; }
+
+    /* ===== MOBILE OVERRIDES ===== */
+    .frame-mobile .navbar { padding: 0 20px; height: 56px; }
+    .frame-mobile .hero { padding: 24px 20px; }
+    .frame-mobile .hero .h1 { font-size: 28px; }
+    .frame-mobile .cards-grid { display: flex; flex-direction: column; gap: 12px; padding: 0 20px 24px; }
+    .frame-mobile .footer { padding: 20px; flex-direction: column; gap: 12px; text-align: center; }
+    .frame-mobile .footer-links { justify-content: center; }
+    .frame-mobile .nav-links { display: none; }
+    .frame-mobile .section-header { padding: 0 20px; }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║         DESIGN SYSTEM — SHOWCASE PAGE                   ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div class="showcase" id="design-system">
+  <div class="showcase-title">Design System — TaskFlow</div>
+
+  <!-- ── Color Tokens ── -->
+  <div class="showcase-section">
+    <div class="showcase-section-title">Tokeny kolorów — Light Mode</div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1E40AF;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/default</div><div class="swatch-hex">#1E40AF</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1E3A8A;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/hover</div><div class="swatch-hex">#1E3A8A</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFFFF; border: 1px solid #D1D5DB;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/background</div><div class="swatch-hex">#FFFFFF</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F8FAFC;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/card</div><div class="swatch-hex">#F8FAFC</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#111827;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/primary</div><div class="swatch-hex">#111827</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6B7280;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/secondary</div><div class="swatch-hex">#6B7280</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#DC2626;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/error</div><div class="swatch-hex">#DC2626</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#059669;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/success</div><div class="swatch-hex">#059669</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-section">
+    <div class="showcase-section-title">Tokeny kolorów — Dark Mode</div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#60A5FA;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/default</div><div class="swatch-hex">#60A5FA</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#93C5FD;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/hover</div><div class="swatch-hex">#93C5FD</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0F172A;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/background</div><div class="swatch-hex">#0F172A</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1E293B;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/card</div><div class="swatch-hex">#1E293B</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F9FAFB;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/primary</div><div class="swatch-hex">#F9FAFB</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#9CA3AF;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/secondary</div><div class="swatch-hex">#9CA3AF</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F87171;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/error</div><div class="swatch-hex">#F87171</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#34D399;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/success</div><div class="swatch-hex">#34D399</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Typography ── -->
+  <div class="showcase-section">
+    <div class="showcase-section-title">Skala typograficzna — Inter</div>
+    <div class="type-preview">
+      <div class="type-row"><div class="type-meta">H1 — 40px / 700 / 120%</div><span class="h1" style="color:var(--color-text-primary)">Tytuł strony</span></div>
+      <div class="type-row"><div class="type-meta">H2 — 32px / 700 / 125%</div><span class="h2" style="color:var(--color-text-primary)">Nagłówek sekcji</span></div>
+      <div class="type-row"><div class="type-meta">H3 — 24px / 600 / 130%</div><span class="h3" style="color:var(--color-text-primary)">Podtytuł, karta</span></div>
+      <div class="type-row"><div class="type-meta">H4 — 20px / 600 / 135%</div><span class="h4" style="color:var(--color-text-primary)">Nagłówek elementu</span></div>
+      <div class="type-row"><div class="type-meta">H5 — 16px / 600 / 140%</div><span class="h5" style="color:var(--color-text-primary)">Label, nagłówek listy</span></div>
+      <div class="type-row"><div class="type-meta">H6 — 14px / 600 / 140%</div><span class="h6" style="color:var(--color-text-primary)">Małe nagłówki</span></div>
+      <div class="type-row"><div class="type-meta">Body 1 — 16px / 400 / 150%</div><span class="body1" style="color:var(--color-text-primary)">Tekst główny — Lorem ipsum dolor sit amet consectetur.</span></div>
+      <div class="type-row"><div class="type-meta">Body 2 — 14px / 400 / 150%</div><span class="body2" style="color:var(--color-text-primary)">Tekst pomocniczy — Sed do eiusmod tempor incididunt.</span></div>
+      <div class="type-row"><div class="type-meta">Caption — 12px / 400 / 160%</div><span class="caption" style="color:var(--color-text-primary)">Podpisy, tooltips — Ut enim ad minim veniam.</span></div>
+    </div>
+  </div>
+
+  <!-- ── Buttons ── -->
+  <div class="showcase-section">
+    <div class="showcase-section-title">Button — 5 wariantów × 3 rozmiary</div>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <!-- Small -->
+      <div>
+        <div class="showcase-item-label" style="margin-bottom:12px;">Small (32px)</div>
+        <div class="showcase-row">
+          <button class="btn btn-sm btn-primary"><span class="material-symbols-rounded">add</span> Primary</button>
+          <button class="btn btn-sm btn-secondary">Secondary</button>
+          <button class="btn btn-sm btn-ghost">Ghost</button>
+          <button class="btn btn-sm btn-danger">Danger</button>
+          <button class="btn btn-sm btn-disabled">Disabled</button>
+        </div>
+      </div>
+      <!-- Medium -->
+      <div>
+        <div class="showcase-item-label" style="margin-bottom:12px;">Medium (40px)</div>
+        <div class="showcase-row">
+          <button class="btn btn-md btn-primary"><span class="material-symbols-rounded">add</span> Primary</button>
+          <button class="btn btn-md btn-secondary">Secondary</button>
+          <button class="btn btn-md btn-ghost">Ghost</button>
+          <button class="btn btn-md btn-danger">Danger</button>
+          <button class="btn btn-md btn-disabled">Disabled</button>
+        </div>
+      </div>
+      <!-- Large -->
+      <div>
+        <div class="showcase-item-label" style="margin-bottom:12px;">Large (48px)</div>
+        <div class="showcase-row">
+          <button class="btn btn-lg btn-primary"><span class="material-symbols-rounded">add</span> Primary</button>
+          <button class="btn btn-lg btn-secondary">Secondary</button>
+          <button class="btn btn-lg btn-ghost">Ghost</button>
+          <button class="btn btn-lg btn-danger"><span class="material-symbols-rounded">delete</span> Danger</button>
+          <button class="btn btn-lg btn-disabled">Disabled</button>
+        </div>
+      </div>
+      <!-- With Icons -->
+      <div>
+        <div class="showcase-item-label" style="margin-bottom:12px;">Z ikonami (left-icon / right-icon)</div>
+        <div class="showcase-row">
+          <button class="btn btn-md btn-primary"><span class="material-symbols-rounded">add_task</span> Dodaj zadanie</button>
+          <button class="btn btn-md btn-secondary">Eksportuj <span class="material-symbols-rounded">download</span></button>
+          <button class="btn btn-md btn-danger"><span class="material-symbols-rounded">delete</span> Usuń</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Inputs ── -->
+  <div class="showcase-section">
+    <div class="showcase-section-title">Input — 4 stany</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 800px;">
+      <div class="showcase-item">
+        <div class="showcase-item-label">Default</div>
+        <div class="input-group">
+          <label class="input-label">Tytuł zadania</label>
+          <input class="input-field" placeholder="Wpisz tytuł zadania..." readonly>
+          <div class="input-helper">Wymagane pole</div>
+        </div>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-item-label">Focused</div>
+        <div class="input-group">
+          <label class="input-label">E-mail</label>
+          <input class="input-field state-focused" value="jan.kowalski@" readonly>
+          <div class="input-helper">Wpisz poprawny adres e-mail</div>
+        </div>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-item-label">Error</div>
+        <div class="input-group">
+          <label class="input-label">Hasło</label>
+          <input class="input-field state-error" type="password" value="abc" readonly>
+          <div class="input-helper error"><span class="material-symbols-rounded">warning</span> Hasło musi mieć min. 8 znaków</div>
+        </div>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-item-label">Disabled</div>
+        <div class="input-group">
+          <label class="input-label">Identyfikator</label>
+          <input class="input-field state-disabled" value="TASK-00142" readonly>
+          <div class="input-helper">Pole generowane automatycznie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Cards ── -->
+  <div class="showcase-section">
+    <div class="showcase-section-title">Card — komponent ogólny</div>
+    <div class="showcase-row" style="gap:32px;">
+      <div class="showcase-item">
+        <div class="showcase-item-label">Z obrazkiem (hasImage: true)</div>
+        <div class="card-component" style="width:320px;">
+          <div class="card-image"><span class="material-symbols-rounded">task_alt</span></div>
+          <div class="card-title">Raport kwartalny</div>
+          <div class="card-body">Przygotuj podsumowanie wyników zespołu za Q1 2026.</div>
+          <div class="card-footer"><button class="btn btn-sm btn-primary">Zobacz szczegóły</button></div>
+        </div>
+      </div>
+      <div class="showcase-item">
+        <div class="showcase-item-label">Bez obrazka (hasImage: false)</div>
+        <div class="card-component" style="width:320px;">
+          <div class="card-title">Spotkanie z klientem</div>
+          <div class="card-body">Omówienie postępów projektu i kolejnych kroków wdrożenia.</div>
+          <div class="card-footer">
+            <button class="btn btn-sm btn-primary">Otwórz</button>
+            <button class="btn btn-sm btn-ghost">Archiwizuj</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║         EKRAN 1 — DASHBOARD (Desktop 1440px)             ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div class="frame-label">Ekran 1 — Dashboard (Desktop 1440px)</div>
+<div class="frame" id="screen1">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo"><span class="material-symbols-rounded">check_circle</span> TaskFlow</div>
+      <div class="nav-links">
+        <a class="nav-link active">Dashboard</a>
+        <a class="nav-link">Zadania</a>
+        <a class="nav-link">Kalendarz</a>
+        <a class="nav-link">Statystyki</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="material-symbols-rounded" style="color:var(--color-text-secondary);cursor:pointer;">notifications</span>
+      <div class="nav-avatar">BŁ</div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1 class="h1">Organizuj swoje zadania efektywnie</h1>
+      <p class="body1">TaskFlow pomaga Ci zarządzać projektami, śledzić postępy i dotrzymywać terminów. Zacznij od dodania pierwszego zadania.</p>
+      <button class="btn btn-lg btn-primary" onclick="document.getElementById('screen2').scrollIntoView({behavior:'smooth'})">
+        <span class="material-symbols-rounded">add_task</span> Dodaj zadanie
+      </button>
+    </div>
+  </div>
+
+  <!-- Section header -->
+  <div class="section-header">
+    <h2 class="h3" style="color:var(--color-text-primary)">Bieżące zadania</h2>
+  </div>
+
+  <!-- Cards grid -->
+  <div class="cards-grid">
+    <div class="card-component">
+      <div class="card-image" style="background:linear-gradient(135deg,#1E40AF,#3B82F6);"><span class="material-symbols-rounded">description</span></div>
+      <div class="card-title">Raport kwartalny Q1</div>
+      <div class="card-body">Przygotuj analizę wyników sprzedaży i prognozę na Q2 2026. Termin: 15 marca.</div>
+      <div class="card-footer">
+        <span class="badge badge-error">Wysoki</span>
+        <span class="caption" style="color:var(--color-text-secondary);margin-left:auto;">15.03.2026</span>
+      </div>
+    </div>
+    <div class="card-component">
+      <div class="card-image" style="background:linear-gradient(135deg,#059669,#34D399);"><span class="material-symbols-rounded">groups</span></div>
+      <div class="card-title">Spotkanie projektowe</div>
+      <div class="card-body">Omówienie statusu wdrożenia modułu płatności z zespołem deweloperskim.</div>
+      <div class="card-footer">
+        <span class="badge badge-primary">Średni</span>
+        <span class="caption" style="color:var(--color-text-secondary);margin-left:auto;">18.03.2026</span>
+      </div>
+    </div>
+    <div class="card-component">
+      <div class="card-image" style="background:linear-gradient(135deg,#7C3AED,#A78BFA);"><span class="material-symbols-rounded">code</span></div>
+      <div class="card-title">Dokumentacja API</div>
+      <div class="card-body">Zaktualizuj dokumentację endpointów REST po ostatnim refaktorze backendu.</div>
+      <div class="card-footer">
+        <span class="badge badge-success">Niski</span>
+        <span class="caption" style="color:var(--color-text-secondary);margin-left:auto;">20.03.2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-links">
+      <a class="footer-link" href="#">Pomoc</a>
+      <a class="footer-link" href="#">Regulamin</a>
+      <a class="footer-link" href="#">Polityka prywatności</a>
+      <a class="footer-link" href="#">Kontakt</a>
+    </div>
+    <span class="caption" style="color:var(--color-text-secondary);">TaskFlow v1.0 &copy; 2026 Bartłomiej Łachut</span>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║         EKRAN 1 — DASHBOARD (Mobile 375px)               ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div class="frame-mobile-label">Ekran 1 — Dashboard (Mobile 375px)</div>
+<div class="frame-mobile">
+  <!-- Navbar mobile -->
+  <div class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo" style="font-size:18px;"><span class="material-symbols-rounded" style="font-size:24px;">check_circle</span> TaskFlow</div>
+    </div>
+    <div class="nav-right">
+      <span class="material-symbols-rounded" style="color:var(--color-text-secondary);cursor:pointer;">menu</span>
+    </div>
+  </div>
+
+  <!-- Hero mobile -->
+  <div class="hero" style="padding:24px 20px;">
+    <div class="hero-content">
+      <h1 class="h1" style="font-size:28px;margin-bottom:12px;">Organizuj zadania efektywnie</h1>
+      <p class="body1" style="color:var(--color-text-secondary);margin-bottom:24px;font-size:15px;">Zarządzaj projektami i dotrzymuj terminów z TaskFlow.</p>
+      <button class="btn btn-lg btn-primary" style="width:100%;"><span class="material-symbols-rounded">add_task</span> Dodaj zadanie</button>
+    </div>
+  </div>
+
+  <!-- Section header mobile -->
+  <div class="section-header" style="padding:0 20px;margin-bottom:16px;">
+    <h2 class="h4" style="color:var(--color-text-primary)">Bieżące zadania</h2>
+  </div>
+
+  <!-- Cards (1-column) -->
+  <div class="cards-grid" style="display:flex;flex-direction:column;gap:12px;padding:0 20px 24px;">
+    <div class="card-component">
+      <div class="card-title" style="font-size:18px;">Raport kwartalny Q1</div>
+      <div class="card-body">Przygotuj analizę wyników sprzedaży i prognozę na Q2 2026.</div>
+      <div class="card-footer">
+        <span class="badge badge-error">Wysoki</span>
+        <span class="caption" style="color:var(--color-text-secondary);margin-left:auto;">15.03.2026</span>
+      </div>
+    </div>
+    <div class="card-component">
+      <div class="card-title" style="font-size:18px;">Spotkanie projektowe</div>
+      <div class="card-body">Omówienie statusu wdrożenia modułu płatności.</div>
+      <div class="card-footer">
+        <span class="badge badge-primary">Średni</span>
+        <span class="caption" style="color:var(--color-text-secondary);margin-left:auto;">18.03.2026</span>
+      </div>
+    </div>
+    <div class="card-component">
+      <div class="card-title" style="font-size:18px;">Dokumentacja API</div>
+      <div class="card-body">Zaktualizuj dokumentację endpointów REST.</div>
+      <div class="card-footer">
+        <span class="badge badge-success">Niski</span>
+        <span class="caption" style="color:var(--color-text-secondary);margin-left:auto;">20.03.2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer mobile -->
+  <div class="footer" style="padding:20px;flex-direction:column;gap:12px;text-align:center;">
+    <div class="footer-links" style="justify-content:center;flex-wrap:wrap;">
+      <a class="footer-link" href="#">Pomoc</a>
+      <a class="footer-link" href="#">Regulamin</a>
+      <a class="footer-link" href="#">Kontakt</a>
+    </div>
+    <span class="caption" style="color:var(--color-text-secondary);">TaskFlow v1.0 &copy; 2026</span>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║         EKRAN 2 — FORMULARZ REJESTRACJI                  ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div class="frame-label">Ekran 2 — Formularz rejestracji</div>
+<div class="frame" id="screen2">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo"><span class="material-symbols-rounded">check_circle</span> TaskFlow</div>
+    </div>
+    <div class="nav-right">
+      <a class="nav-link">Masz konto? Zaloguj się</a>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div style="display:flex;align-items:center;justify-content:center;min-height:860px;background:var(--color-surface-background);">
+    <div class="form-container" style="width:100%;max-width:480px;">
+      <div class="form-header" style="text-align:center;">
+        <h2 class="h2" style="color:var(--color-text-primary);margin-bottom:8px;">Utwórz konto</h2>
+        <p class="body2" style="color:var(--color-text-secondary);">Dołącz do TaskFlow i zacznij efektywnie zarządzać zadaniami</p>
+      </div>
+
+      <form id="registerForm" onsubmit="return handleSubmit(event)">
+        <div class="form-fields">
+          <!-- Imię — DEFAULT state -->
+          <div class="input-group">
+            <label class="input-label">Imię i nazwisko</label>
+            <input class="input-field" id="field-name" placeholder="np. Jan Kowalski">
+            <div class="input-helper">Wymagane pole</div>
+          </div>
+
+          <!-- E-mail — ERROR state (demo) -->
+          <div class="input-group" id="email-group">
+            <label class="input-label">Adres e-mail</label>
+            <input class="input-field" id="field-email" placeholder="np. jan@example.com">
+            <div class="input-helper error" id="email-error" style="display:none;">
+              <span class="material-symbols-rounded">warning</span> Podaj poprawny adres e-mail
+            </div>
+            <div class="input-helper" id="email-hint">Użyjemy go do logowania</div>
+          </div>
+
+          <!-- Hasło — will show FOCUSED on click -->
+          <div class="input-group">
+            <label class="input-label">Hasło</label>
+            <input class="input-field" id="field-password" type="password" placeholder="Min. 8 znaków, 1 cyfra, 1 wielka litera">
+            <div class="input-helper error" id="password-error" style="display:none;">
+              <span class="material-symbols-rounded">warning</span> Hasło musi mieć min. 8 znaków
+            </div>
+            <div class="input-helper" id="password-hint">Min. 8 znaków, 1 cyfra, 1 wielka litera</div>
+          </div>
+
+          <!-- Powtórz hasło — DISABLED state (demo: enabled after password) -->
+          <div class="input-group">
+            <label class="input-label">Powtórz hasło</label>
+            <input class="input-field state-disabled" id="field-confirm" type="password" placeholder="Najpierw wpisz hasło powyżej" disabled>
+            <div class="input-helper">Pole aktywne po wpisaniu hasła</div>
+          </div>
+
+          <!-- Checkbox -->
+          <div class="checkbox-wrapper" tabindex="0" onclick="toggleCheckbox(this)" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleCheckbox(this);}">
+            <div class="custom-checkbox" id="terms-check">
+              <span class="material-symbols-rounded" style="display:none;">check</span>
+            </div>
+            <span class="body2" style="color:var(--color-text-primary);">Akceptuję <a href="#" style="color:var(--color-primary-default);text-decoration:underline;">regulamin</a> i <a href="#" style="color:var(--color-primary-default);text-decoration:underline;">politykę prywatności</a></span>
+          </div>
+
+          <!-- Error message (hidden, shown on submit) -->
+          <div id="form-error" style="display:none;padding:12px 16px;background:rgba(220,38,38,0.08);border:1px solid var(--color-semantic-error);border-radius:8px;color:var(--color-semantic-error);font-size:14px;display:none;align-items:center;gap:8px;">
+            <span class="material-symbols-rounded" style="font-size:20px;">error</span>
+            <span>Popraw zaznaczone pola, aby kontynuować rejestrację.</span>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-lg btn-ghost" style="flex:1;" onclick="document.getElementById('screen1').scrollIntoView({behavior:'smooth'})">Anuluj</button>
+            <button type="submit" class="btn btn-lg btn-primary" style="flex:1;">
+              <span class="material-symbols-rounded">person_add</span> Zarejestruj się
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║         EKRAN 3 — PROFIL UŻYTKOWNIKA                    ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div class="frame-label">Ekran 3 — Profil użytkownika</div>
+<div class="frame" id="screen3">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-left">
+      <div class="nav-logo"><span class="material-symbols-rounded">check_circle</span> TaskFlow</div>
+      <div class="nav-links">
+        <a class="nav-link">Dashboard</a>
+        <a class="nav-link">Zadania</a>
+        <a class="nav-link">Kalendarz</a>
+        <a class="nav-link">Statystyki</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="material-symbols-rounded" style="color:var(--color-text-secondary);cursor:pointer;">notifications</span>
+      <div class="nav-avatar">BŁ</div>
+    </div>
+  </div>
+
+  <!-- Sidebar + Content -->
+  <div class="sidebar-layout">
+    <div class="sidebar-nav">
+      <div class="sidebar-nav-item">
+        <span class="material-symbols-rounded">dashboard</span> Dashboard
+      </div>
+      <div class="sidebar-nav-item">
+        <span class="material-symbols-rounded">task_alt</span> Zadania
+      </div>
+      <div class="sidebar-nav-item">
+        <span class="material-symbols-rounded">calendar_month</span> Kalendarz
+      </div>
+      <div class="sidebar-nav-item">
+        <span class="material-symbols-rounded">bar_chart</span> Statystyki
+      </div>
+      <div class="sidebar-nav-item active">
+        <span class="material-symbols-rounded">settings</span> Ustawienia
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Profile header -->
+      <div class="profile-header">
+        <div class="profile-avatar">BŁ</div>
+        <div class="profile-info">
+          <h2 class="h2" style="color:var(--color-text-primary);">Bartłomiej Łachut</h2>
+          <span class="caption" style="color:var(--color-text-secondary);"><span class="badge badge-primary">Administrator</span></span>
+        </div>
+      </div>
+
+      <!-- Stats (3 cards without image) -->
+      <div class="h5" style="color:var(--color-text-primary);margin-bottom:16px;">Statystyki</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="material-symbols-rounded" style="font-size:28px;color:var(--color-semantic-success);">check_circle</span>
+          <div class="stat-value">24</div>
+          <div class="stat-label">Ukończone zadania</div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-rounded" style="font-size:28px;color:var(--color-primary-default);">pending</span>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Aktywne zadania</div>
+        </div>
+        <div class="stat-card">
+          <span class="material-symbols-rounded" style="font-size:28px;color:var(--color-semantic-error);">schedule</span>
+          <div class="stat-value">3</div>
+          <div class="stat-label">Zaległe zadania</div>
+        </div>
+      </div>
+
+      <!-- Action list -->
+      <div class="h5" style="color:var(--color-text-primary);margin-bottom:16px;">Ustawienia konta</div>
+      <div class="action-list">
+        <div class="action-item">
+          <div class="action-icon"><span class="material-symbols-rounded">person</span></div>
+          <div class="action-text">
+            <div class="h6" style="color:var(--color-text-primary);">Dane osobowe</div>
+            <div class="caption" style="color:var(--color-text-secondary);">Imię, nazwisko, adres e-mail</div>
+          </div>
+          <span class="material-symbols-rounded action-arrow">chevron_right</span>
+        </div>
+        <div class="action-item">
+          <div class="action-icon"><span class="material-symbols-rounded">lock</span></div>
+          <div class="action-text">
+            <div class="h6" style="color:var(--color-text-primary);">Zmiana hasła</div>
+            <div class="caption" style="color:var(--color-text-secondary);">Zaktualizuj swoje hasło dostępu</div>
+          </div>
+          <span class="material-symbols-rounded action-arrow">chevron_right</span>
+        </div>
+        <div class="action-item">
+          <div class="action-icon"><span class="material-symbols-rounded">notifications</span></div>
+          <div class="action-text">
+            <div class="h6" style="color:var(--color-text-primary);">Powiadomienia</div>
+            <div class="caption" style="color:var(--color-text-secondary);">Zarządzaj alertami e-mail i push</div>
+          </div>
+          <span class="material-symbols-rounded action-arrow">chevron_right</span>
+        </div>
+        <div class="action-item">
+          <div class="action-icon"><span class="material-symbols-rounded">download</span></div>
+          <div class="action-text">
+            <div class="h6" style="color:var(--color-text-primary);">Eksport danych</div>
+            <div class="caption" style="color:var(--color-text-secondary);">Pobierz kopię swoich zadań (CSV)</div>
+          </div>
+          <span class="material-symbols-rounded action-arrow">chevron_right</span>
+        </div>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <div style="margin-top:24px;padding:20px;background:var(--color-surface-card);border-radius:12px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="material-symbols-rounded" style="color:var(--color-primary-default);font-size:24px;">dark_mode</span>
+          <div>
+            <div class="h6" style="color:var(--color-text-primary);">Tryb ciemny</div>
+            <div class="caption" style="color:var(--color-text-secondary);">Przełącz między trybem jasnym i ciemnym</div>
+          </div>
+        </div>
+        <div class="toggle-switch" id="darkModeToggle" onclick="toggleDarkMode()">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+
+      <!-- Danger zone -->
+      <div style="margin-top:32px;padding:20px;border:1px solid var(--color-semantic-error);border-radius:12px;">
+        <div class="h6" style="color:var(--color-semantic-error);margin-bottom:8px;">Strefa zagrożenia</div>
+        <div class="body2" style="color:var(--color-text-secondary);margin-bottom:16px;">Usunięcie konta jest nieodwracalne. Wszystkie dane zostaną trwale usunięte.</div>
+        <button class="btn btn-md btn-danger"><span class="material-symbols-rounded">delete_forever</span> Usuń konto</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT — MICRO-INTERACTIONS ===== -->
+<script>
+  // ── 1. Dark Mode Toggle ──
+  function toggleDarkMode() {
+    const html = document.documentElement;
+    const toggle = document.getElementById('darkModeToggle');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.classList.toggle('active', !isDark);
+  }
+
+  // ── 2. Form Validation with Shake Animation ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    let hasError = false;
+
+    const name = document.getElementById('field-name');
+    const email = document.getElementById('field-email');
+    const password = document.getElementById('field-password');
+    const emailError = document.getElementById('email-error');
+    const emailHint = document.getElementById('email-hint');
+    const passwordError = document.getElementById('password-error');
+    const passwordHint = document.getElementById('password-hint');
+    const formError = document.getElementById('form-error');
+
+    // Reset
+    name.classList.remove('state-error', 'shake');
+    email.classList.remove('state-error', 'shake');
+    password.classList.remove('state-error', 'shake');
+    emailError.style.display = 'none';
+    emailHint.style.display = '';
+    passwordError.style.display = 'none';
+    passwordHint.style.display = '';
+    formError.style.display = 'none';
+
+    // Force reflow for re-triggering animation
+    void name.offsetWidth;
+
+    // Validate name
+    if (!name.value.trim()) {
+      name.classList.add('state-error', 'shake');
+      hasError = true;
+    }
+
+    // Validate email
+    const emailVal = email.value.trim();
+    if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+      email.classList.add('state-error', 'shake');
+      emailError.style.display = 'flex';
+      emailError.classList.add('fade-in-down');
+      emailHint.style.display = 'none';
+      hasError = true;
+    }
+
+    // Validate password
+    if (!password.value || password.value.length < 8) {
+      password.classList.add('state-error', 'shake');
+      passwordError.style.display = 'flex';
+      passwordError.classList.add('fade-in-down');
+      passwordHint.style.display = 'none';
+      hasError = true;
+    }
+
+    if (hasError) {
+      formError.style.display = 'flex';
+      formError.classList.add('fade-in-down');
+    }
+
+    return false;
+  }
+
+  // ── 3. Checkbox Toggle ──
+  function toggleCheckbox(wrapper) {
+    const cb = wrapper.querySelector('.custom-checkbox');
+    const icon = cb.querySelector('.material-symbols-rounded');
+    cb.classList.toggle('checked');
+    icon.style.display = cb.classList.contains('checked') ? '' : 'none';
+  }
+
+  // ── 4. Enable confirm password when password has value ──
+  document.getElementById('field-password').addEventListener('input', function() {
+    const confirm = document.getElementById('field-confirm');
+    if (this.value.length > 0) {
+      confirm.classList.remove('state-disabled');
+      confirm.disabled = false;
+      confirm.placeholder = 'Powtórz hasło...';
+    } else {
+      confirm.classList.add('state-disabled');
+      confirm.disabled = true;
+      confirm.placeholder = 'Najpierw wpisz hasło powyżej';
+    }
+  });
+
+  // ── 5. Screen transition on scroll (IntersectionObserver) ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.frame, .frame-mobile').forEach(frame => {
+    frame.style.opacity = '0';
+    frame.style.transform = 'translateY(30px)';
+    frame.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(frame);
+  });
+</script>
+
+</body>
+</html>
