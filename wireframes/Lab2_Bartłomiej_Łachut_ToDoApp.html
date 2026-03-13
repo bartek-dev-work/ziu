@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab2_ToDoApp - Lo-fi Wireframes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: #E0E0E0; }
+
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --white: #FFFFFF;
+      --bg-light: #F9F9F9;
+      --bg-input: #F5F5F5;
+      --border: #BDBDBD;
+      --text-muted: #9E9E9E;
+      --text-secondary: #757575;
+      --text-primary: #333333;
+      --fill-button: #E0E0E0;
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.1);
+      --overlay: rgba(0,0,0,0.25);
+      --error: #E53935;
+    }
+
+    /* ===== FRAME CONTAINER ===== */
+    .frame {
+      width: 1440px;
+      height: 1024px;
+      background: var(--white);
+      margin: 40px auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .frame-label {
+      position: absolute;
+      top: -32px;
+      left: 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .frame-wrapper {
+      position: relative;
+      margin: 60px auto 40px;
+      width: 1440px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding: 0 80px;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+    .logo {
+      width: 120px;
+      height: 32px;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    /* ===== SIDEBAR ===== */
+    .layout {
+      display: flex;
+      height: 960px;
+    }
+    .sidebar {
+      width: 240px;
+      padding: 24px 16px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .sidebar-item.active {
+      background: var(--bg-light);
+      font-weight: 700;
+    }
+    .sidebar-item:hover {
+      background: var(--bg-input);
+    }
+    .sidebar-icon {
+      width: 20px;
+      height: 20px;
+      background: var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== MAIN AREA ===== */
+    .main {
+      flex: 1;
+      padding: 32px 80px 32px 48px;
+      overflow-y: auto;
+    }
+
+    /* ===== COMPONENTS ===== */
+
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--fill-button);
+      color: var(--text-primary);
+      border: 1px solid var(--fill-button);
+    }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--text-primary);
+      border: 1px solid var(--text-primary);
+    }
+
+    /* Input */
+    .input {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+    .input-error {
+      border-color: var(--error);
+    }
+    .input-disabled {
+      background: #EEEEEE;
+      opacity: 0.6;
+    }
+
+    /* Textarea */
+    .textarea {
+      width: 100%;
+      height: 96px;
+      padding: 12px 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-family: inherit;
+      resize: none;
+    }
+
+    /* Card */
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      height: 80px;
+      padding: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow-card);
+      border-radius: 4px;
+    }
+    .card-completed {
+      background: var(--bg-light);
+    }
+    .card-completed .card-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .card-overdue .badge {
+      background: #757575;
+      color: var(--white);
+    }
+    .checkbox {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .checkbox-checked {
+      background: var(--border);
+    }
+    .card-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .card-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      background: var(--fill-button);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+    .badge-high {
+      background: #BDBDBD;
+      color: var(--text-primary);
+    }
+    .badge-medium {
+      background: var(--fill-button);
+      color: var(--text-primary);
+    }
+    .badge-low {
+      background: var(--bg-light);
+      color: var(--text-secondary);
+    }
+
+    /* Chips / Filters */
+    .chips {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      padding: 8px 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .chip.active {
+      background: var(--text-primary);
+      color: var(--white);
+    }
+
+    /* Search */
+    .search-bar {
+      margin-bottom: 24px;
+    }
+
+    /* FAB */
+    .fab {
+      position: absolute;
+      bottom: 48px;
+      right: 80px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Card list */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ===== SLIDE-OVER ===== */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.25);
+    }
+    .slide-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 480px;
+      height: 100%;
+      background: var(--white);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: -4px 0 16px rgba(0,0,0,0.1);
+    }
+    .slide-panel h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .form-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .select-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .select-arrow {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .breadcrumb a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .breadcrumb .current {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ===== DETAIL SECTION ===== */
+    .detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .detail-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .detail-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .meta-grid {
+      display: flex;
+      gap: 48px;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .meta-value {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .detail-actions {
+      display: flex;
+      gap: 16px;
+    }
+    .comments-section {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .comments-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .comment {
+      display: flex;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--bg-input);
+    }
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .comment-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .comment-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== FILTER PANEL ===== */
+    .filter-modal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 480px;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    .filter-modal h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+    .filter-group {
+      margin-bottom: 24px;
+    }
+    .filter-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .filter-checkbox {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+    .filter-checkbox.checked {
+      background: var(--border);
+    }
+    .filter-radio {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+    }
+    .filter-radio.checked {
+      border: 4px solid var(--text-secondary);
+    }
+    .result-count {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      background: var(--bg-light);
+      border-radius: 4px;
+    }
+
+    /* ===== SETTINGS ===== */
+    .settings-content {
+      max-width: 560px;
+    }
+    .settings-content h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+    }
+    .settings-section {
+      margin-bottom: 32px;
+    }
+    .settings-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .toggle-label {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    .toggle {
+      width: 48px;
+      height: 24px;
+      border-radius: 12px;
+      background: var(--border);
+      position: relative;
+    }
+    .toggle-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--white);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* ===== COMPONENT SHOWCASE ===== */
+    .component-showcase {
+      width: 1440px;
+      margin: 60px auto 40px;
+      padding: 48px 80px;
+      background: var(--white);
+    }
+    .component-showcase h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+    }
+    .component-row {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .component-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .component-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== COMPONENT LIBRARY ===== -->
+<div class="component-showcase">
+  <h2>Komponenty / Components</h2>
+
+  <!-- Buttons -->
+  <div style="margin-bottom: 40px;">
+    <div class="component-label" style="margin-bottom: 16px;">Button</div>
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Primary</span>
+        <button class="btn btn-primary" style="width:120px;">[Akcja]</button>
+      </div>
+      <div class="component-item">
+        <span class="component-label">Secondary</span>
+        <button class="btn btn-secondary" style="width:120px;">[Akcja]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inputs -->
+  <div style="margin-bottom: 40px;">
+    <div class="component-label" style="margin-bottom: 16px;">Input</div>
+    <div class="component-row">
+      <div class="component-item">
+        <span class="component-label">Default</span>
+        <input class="input" style="width:280px;" placeholder="[Wpisz tekst...]" readonly>
+      </div>
+      <div class="component-item">
+        <span class="component-label">Error</span>
+        <input class="input input-error" style="width:280px;" placeholder="[Wpisz tekst...]" readonly>
+      </div>
+      <div class="component-item">
+        <span class="component-label">Disabled</span>
+        <input class="input input-disabled" style="width:280px;" placeholder="[Wpisz tekst...]" readonly disabled>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div style="margin-bottom: 40px;">
+    <div class="component-label" style="margin-bottom: 16px;">Card (Karta zadania)</div>
+    <div style="display:flex; flex-direction: column; gap: 16px; max-width: 500px;">
+      <div class="component-item">
+        <span class="component-label">Default</span>
+        <div class="card" style="width:400px;">
+          <div class="checkbox"></div>
+          <div class="card-content">
+            <span class="card-title">Lorem ipsum dolor sit amet</span>
+            <span class="card-date">2026-03-15</span>
+          </div>
+          <span class="badge badge-high">High</span>
+        </div>
+      </div>
+      <div class="component-item">
+        <span class="component-label">Completed</span>
+        <div class="card card-completed" style="width:400px;">
+          <div class="checkbox checkbox-checked"></div>
+          <div class="card-content">
+            <span class="card-title">Lorem ipsum dolor sit amet</span>
+            <span class="card-date">2026-03-10</span>
+          </div>
+          <span class="badge badge-medium">Medium</span>
+        </div>
+      </div>
+      <div class="component-item">
+        <span class="component-label">Overdue</span>
+        <div class="card card-overdue" style="width:400px;">
+          <div class="checkbox"></div>
+          <div class="card-content">
+            <span class="card-title">Lorem ipsum dolor sit amet</span>
+            <span class="card-date">2026-02-28</span>
+          </div>
+          <span class="badge" style="background:#757575;color:#fff;">High</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== E1 — Lista zadan (Dashboard) ===== -->
+<div class="frame-wrapper">
+  <div class="frame-label">E1 — Lista zadan (Dashboard)</div>
+  <div class="frame">
+    <div class="navbar">
+      <div class="logo">Logo</div>
+      <div class="avatar"></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar-item active">
+          <div class="sidebar-icon">ico</div>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Zadania</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Kalendarz</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Statystyki</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Ustawienia</span>
+        </div>
+      </div>
+      <div class="main">
+        <div class="search-bar">
+          <input class="input" placeholder="[Szukaj zadan...]" readonly style="max-width:480px;">
+        </div>
+        <div class="chips">
+          <div class="chip active">All</div>
+          <div class="chip">Active</div>
+          <div class="chip">Completed</div>
+          <div class="chip">High Priority</div>
+          <div style="flex:1;"></div>
+          <div class="sidebar-icon" style="width:40px;height:40px;border-radius:4px;cursor:pointer;font-size:10px;">Filter</div>
+        </div>
+        <div class="card-list">
+          <div class="card">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Lorem ipsum dolor sit amet consectetur</span>
+              <span class="card-date">2026-03-15 — Lorem ipsum</span>
+            </div>
+            <span class="badge badge-high">High</span>
+          </div>
+          <div class="card">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Sed do eiusmod tempor incididunt</span>
+              <span class="card-date">2026-03-18 — Lorem ipsum</span>
+            </div>
+            <span class="badge badge-medium">Medium</span>
+          </div>
+          <div class="card card-completed">
+            <div class="checkbox checkbox-checked"></div>
+            <div class="card-content">
+              <span class="card-title">Ut enim ad minim veniam quis nostrud</span>
+              <span class="card-date">2026-03-10 — Lorem ipsum</span>
+            </div>
+            <span class="badge badge-low">Low</span>
+          </div>
+          <div class="card">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Duis aute irure dolor in reprehenderit</span>
+              <span class="card-date">2026-03-20 — Lorem ipsum</span>
+            </div>
+            <span class="badge badge-high">High</span>
+          </div>
+          <div class="card card-overdue">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Excepteur sint occaecat cupidatat non</span>
+              <span class="card-date">2026-02-28 — Lorem ipsum</span>
+            </div>
+            <span class="badge" style="background:#757575;color:#fff;">High</span>
+          </div>
+          <div class="card">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Nemo enim ipsam voluptatem quia voluptas</span>
+              <span class="card-date">2026-03-22 — Lorem ipsum</span>
+            </div>
+            <span class="badge badge-medium">Medium</span>
+          </div>
+          <div class="card card-completed">
+            <div class="checkbox checkbox-checked"></div>
+            <div class="card-content">
+              <span class="card-title">Neque porro quisquam est qui dolorem</span>
+              <span class="card-date">2026-03-08 — Lorem ipsum</span>
+            </div>
+            <span class="badge badge-low">Low</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fab">+</div>
+  </div>
+</div>
+
+<!-- ===== E2 — Formularz dodawania zadania ===== -->
+<div class="frame-wrapper">
+  <div class="frame-label">E2 — Formularz dodawania zadania</div>
+  <div class="frame">
+    <div class="navbar">
+      <div class="logo">Logo</div>
+      <div class="avatar"></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar-item active">
+          <div class="sidebar-icon">ico</div>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Zadania</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Kalendarz</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Statystyki</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Ustawienia</span>
+        </div>
+      </div>
+      <div class="main" style="opacity:0.4;">
+        <div class="search-bar">
+          <input class="input" placeholder="[Szukaj zadan...]" readonly style="max-width:480px;">
+        </div>
+        <div class="chips">
+          <div class="chip active">All</div>
+          <div class="chip">Active</div>
+          <div class="chip">Completed</div>
+          <div class="chip">High Priority</div>
+        </div>
+        <div class="card-list">
+          <div class="card">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Lorem ipsum dolor sit amet consectetur</span>
+              <span class="card-date">2026-03-15</span>
+            </div>
+            <span class="badge badge-high">High</span>
+          </div>
+          <div class="card">
+            <div class="checkbox"></div>
+            <div class="card-content">
+              <span class="card-title">Sed do eiusmod tempor incididunt</span>
+              <span class="card-date">2026-03-18</span>
+            </div>
+            <span class="badge badge-medium">Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Overlay + Slide Panel -->
+    <div class="overlay"></div>
+    <div class="slide-panel">
+      <h2>Nowe zadanie</h2>
+      <div class="form-group">
+        <label class="form-label">Tytul zadania</label>
+        <input class="input" placeholder="[Wpisz tytul...]" readonly>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Opis</label>
+        <textarea class="textarea" readonly placeholder="[Wpisz opis zadania...]"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Termin</label>
+        <div class="select-field">
+          <span>[Wybierz date...]</span>
+          <div class="sidebar-icon" style="width:16px;height:16px;font-size:7px;">cal</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Priorytet</label>
+        <div class="select-field">
+          <span>[Wybierz priorytet...]</span>
+          <span class="select-arrow">▼</span>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" style="flex:1;">[Anuluj]</button>
+        <button class="btn btn-primary" style="flex:1;">[Zapisz zadanie]</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== E3 — Szczegoly zadania ===== -->
+<div class="frame-wrapper">
+  <div class="frame-label">E3 — Szczegoly zadania</div>
+  <div class="frame">
+    <div class="navbar">
+      <div class="logo">Logo</div>
+      <div class="avatar"></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar-item active">
+          <div class="sidebar-icon">ico</div>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Zadania</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Kalendarz</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Statystyki</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Ustawienia</span>
+        </div>
+      </div>
+      <div class="main">
+        <div class="breadcrumb">
+          <a href="#">Dashboard</a>
+          <span>›</span>
+          <span class="current">Zadanie #1</span>
+        </div>
+        <div class="detail-section">
+          <div class="detail-title">Lorem ipsum dolor sit amet consectetur</div>
+          <div class="detail-desc">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          </div>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Termin</span>
+              <span class="meta-value">2026-03-15</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Priorytet</span>
+              <span class="meta-value"><span class="badge badge-high">High</span></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Status</span>
+              <span class="meta-value"><span class="badge">Active</span></span>
+            </div>
+          </div>
+          <div class="detail-actions">
+            <button class="btn btn-primary">[Edytuj]</button>
+            <button class="btn btn-secondary">[Usun]</button>
+          </div>
+
+          <!-- Komentarze -->
+          <div class="comments-section">
+            <h3>Komentarze</h3>
+            <div style="margin-bottom:16px;">
+              <input class="input" placeholder="[Dodaj komentarz...]" readonly>
+            </div>
+            <div class="comment">
+              <div class="comment-avatar"></div>
+              <div>
+                <div class="comment-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+                <div class="comment-date">2026-03-10 14:30</div>
+              </div>
+            </div>
+            <div class="comment">
+              <div class="comment-avatar"></div>
+              <div>
+                <div class="comment-body">Sed do eiusmod tempor incididunt ut labore et dolore.</div>
+                <div class="comment-date">2026-03-11 09:15</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== E4 — Filtrowanie i sortowanie ===== -->
+<div class="frame-wrapper">
+  <div class="frame-label">E4 — Filtrowanie i sortowanie</div>
+  <div class="frame">
+    <div class="navbar">
+      <div class="logo">Logo</div>
+      <div class="avatar"></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar-item active">
+          <div class="sidebar-icon">ico</div>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Zadania</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Kalendarz</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Statystyki</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Ustawienia</span>
+        </div>
+      </div>
+      <div class="main" style="position:relative;">
+        <!-- Background content dimmed -->
+        <div style="opacity:0.3;">
+          <div class="search-bar">
+            <input class="input" placeholder="[Szukaj zadan...]" readonly style="max-width:480px;">
+          </div>
+          <div class="card-list">
+            <div class="card">
+              <div class="checkbox"></div>
+              <div class="card-content">
+                <span class="card-title">Lorem ipsum dolor sit amet</span>
+                <span class="card-date">2026-03-15</span>
+              </div>
+              <span class="badge badge-high">High</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Filter Modal -->
+    <div class="overlay"></div>
+    <div class="filter-modal">
+      <h2>Filtrowanie i sortowanie</h2>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Status</div>
+        <div class="filter-option">
+          <div class="filter-checkbox checked"></div>
+          <span>Active</span>
+        </div>
+        <div class="filter-option">
+          <div class="filter-checkbox"></div>
+          <span>Completed</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Priorytet</div>
+        <div class="filter-option">
+          <div class="filter-checkbox checked"></div>
+          <span>High</span>
+        </div>
+        <div class="filter-option">
+          <div class="filter-checkbox"></div>
+          <span>Medium</span>
+        </div>
+        <div class="filter-option">
+          <div class="filter-checkbox"></div>
+          <span>Low</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Sortowanie</div>
+        <div class="filter-option">
+          <div class="filter-radio checked"></div>
+          <span>Wg daty</span>
+        </div>
+        <div class="filter-option">
+          <div class="filter-radio"></div>
+          <span>Wg priorytetu</span>
+        </div>
+        <div class="filter-option">
+          <div class="filter-radio"></div>
+          <span>Wg nazwy</span>
+        </div>
+      </div>
+
+      <div class="result-count">Znaleziono wynikow: 3</div>
+
+      <div class="form-actions">
+        <button class="btn btn-secondary" style="flex:1;">[Resetuj]</button>
+        <button class="btn btn-primary" style="flex:1;">[Zastosuj]</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== E5 — Ustawienia profilu ===== -->
+<div class="frame-wrapper">
+  <div class="frame-label">E5 — Ustawienia profilu</div>
+  <div class="frame">
+    <div class="navbar">
+      <div class="logo">Logo</div>
+      <div class="avatar"></div>
+    </div>
+    <div class="layout">
+      <div class="sidebar">
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Zadania</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Kalendarz</span>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon">ico</div>
+          <span>Statystyki</span>
+        </div>
+        <div class="sidebar-item active">
+          <div class="sidebar-icon">ico</div>
+          <span>Ustawienia</span>
+        </div>
+      </div>
+      <div class="main">
+        <div class="settings-content">
+          <h1>Ustawienia profilu</h1>
+
+          <div class="settings-section">
+            <h3>Dane osobowe</h3>
+            <div class="settings-row">
+              <label class="form-label">Imie</label>
+              <input class="input" placeholder="[Wpisz imie...]" readonly>
+            </div>
+            <div class="settings-row">
+              <label class="form-label">E-mail</label>
+              <input class="input" placeholder="[Wpisz e-mail...]" readonly>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Zmiana hasla</h3>
+            <div class="settings-row">
+              <label class="form-label">Aktualne haslo</label>
+              <input class="input" placeholder="[Wpisz aktualne haslo...]" readonly>
+            </div>
+            <div class="settings-row">
+              <label class="form-label">Nowe haslo</label>
+              <input class="input" placeholder="[Wpisz nowe haslo...]" readonly>
+            </div>
+            <div class="settings-row">
+              <label class="form-label">Powtorz nowe haslo</label>
+              <input class="input" placeholder="[Powtorz nowe haslo...]" readonly>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Preferencje</h3>
+            <div class="toggle-row">
+              <span class="toggle-label">Motyw ciemny</span>
+              <div class="toggle">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:200px;">[Zapisz zmiany]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
