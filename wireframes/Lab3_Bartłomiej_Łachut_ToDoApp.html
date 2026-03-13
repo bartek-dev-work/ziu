@@ -12,42 +12,42 @@
     /* ===== RESET ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* ===== COLOR TOKENS — LIGHT MODE ===== */
+    /* ===== COLOR TOKENS — LIGHT MODE (Sunset Terracotta) ===== */
     :root, [data-theme="light"] {
-      --color-primary-default: #1E40AF;
-      --color-primary-hover: #1E3A8A;
-      --color-surface-background: #FFFFFF;
-      --color-surface-card: #F8FAFC;
-      --color-text-primary: #111827;
-      --color-text-secondary: #6B7280;
-      --color-semantic-error: #DC2626;
-      --color-semantic-success: #059669;
-      --color-border-default: #D1D5DB;
-      --color-surface-input: #F9FAFB;
+      --color-primary-default: #B45309;
+      --color-primary-hover: #92400E;
+      --color-surface-background: #FFFBF5;
+      --color-surface-card: #FEF7ED;
+      --color-text-primary: #1C1917;
+      --color-text-secondary: #78716C;
+      --color-semantic-error: #BE123C;
+      --color-semantic-success: #047857;
+      --color-border-default: #D6D3D1;
+      --color-surface-input: #FEF9F3;
       --color-text-on-primary: #FFFFFF;
-      --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
-      --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+      --shadow-card: 0 2px 8px rgba(28,25,23,0.07);
+      --shadow-hover: 0 8px 24px rgba(28,25,23,0.13);
     }
 
-    /* ===== COLOR TOKENS — DARK MODE ===== */
+    /* ===== COLOR TOKENS — DARK MODE (Midnight Gold) ===== */
     [data-theme="dark"] {
-      --color-primary-default: #60A5FA;
-      --color-primary-hover: #93C5FD;
-      --color-surface-background: #0F172A;
-      --color-surface-card: #1E293B;
-      --color-text-primary: #F9FAFB;
-      --color-text-secondary: #9CA3AF;
-      --color-semantic-error: #F87171;
-      --color-semantic-success: #34D399;
-      --color-border-default: #374151;
-      --color-surface-input: #1E293B;
-      --color-text-on-primary: #0F172A;
-      --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
-      --shadow-hover: 0 8px 24px rgba(0,0,0,0.4);
+      --color-primary-default: #FBBF24;
+      --color-primary-hover: #FCD34D;
+      --color-surface-background: #1C1917;
+      --color-surface-card: #292524;
+      --color-text-primary: #FAFAF9;
+      --color-text-secondary: #A8A29E;
+      --color-semantic-error: #FB7185;
+      --color-semantic-success: #6EE7B7;
+      --color-border-default: #44403C;
+      --color-surface-input: #292524;
+      --color-text-on-primary: #1C1917;
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.35);
+      --shadow-hover: 0 8px 24px rgba(0,0,0,0.45);
     }
 
     /* ===== TYPOGRAPHY SCALE ===== */
-    body { font-family: 'Inter', sans-serif; background: #E5E7EB; color: var(--color-text-primary); }
+    body { font-family: 'Inter', sans-serif; background: #E7E5E4; color: var(--color-text-primary); }
     .h1 { font-size: 40px; font-weight: 700; line-height: 120%; }
     .h2 { font-size: 32px; font-weight: 700; line-height: 125%; }
     .h3 { font-size: 24px; font-weight: 600; line-height: 130%; }
@@ -70,12 +70,12 @@
     .btn-md { height: 40px; padding: 0 20px; font-size: 14px; }
     .btn-lg { height: 48px; padding: 0 24px; font-size: 16px; }
     .btn-primary { background: var(--color-primary-default); color: var(--color-text-on-primary); }
-    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,64,175,0.3); }
+    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(180,83,9,0.3); }
     .btn-primary:active { transform: translateY(0); box-shadow: none; }
     .btn-secondary { background: transparent; color: var(--color-primary-default); border: 1.5px solid var(--color-primary-default); }
-    .btn-secondary:hover { background: rgba(30,64,175,0.08); }
+    .btn-secondary:hover { background: rgba(180,83,9,0.08); }
     .btn-ghost { background: transparent; color: var(--color-text-secondary); border: 1.5px solid transparent; }
-    .btn-ghost:hover { background: rgba(107,114,128,0.1); color: var(--color-text-primary); }
+    .btn-ghost:hover { background: rgba(120,113,108,0.12); color: var(--color-text-primary); }
     .btn-danger { background: var(--color-semantic-error); color: #FFFFFF; }
     .btn-danger:hover { filter: brightness(0.9); transform: translateY(-1px); }
     .btn-disabled { background: var(--color-border-default); color: var(--color-text-secondary); opacity: 0.4; cursor: not-allowed; pointer-events: none; }
@@ -86,11 +86,11 @@
     .input-label { font-size: 16px; font-weight: 600; line-height: 140%; color: var(--color-text-primary); }
     .input-field { width: 100%; height: 44px; padding: 0 16px; background: var(--color-surface-input); border: 1px solid var(--color-border-default); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 150%; color: var(--color-text-primary); transition: all 0.2s ease; outline: none; }
     .input-field::placeholder { color: var(--color-text-secondary); }
-    .input-field:focus { border-color: var(--color-primary-default); border-width: 2px; box-shadow: 0 0 0 3px rgba(30,64,175,0.15); }
+    .input-field:focus { border-color: var(--color-primary-default); border-width: 2px; box-shadow: 0 0 0 3px rgba(180,83,9,0.15); }
     .input-field.state-error { border-color: var(--color-semantic-error); border-width: 2px; }
-    .input-field.state-error:focus { box-shadow: 0 0 0 3px rgba(220,38,38,0.15); }
+    .input-field.state-error:focus { box-shadow: 0 0 0 3px rgba(190,18,60,0.15); }
     .input-field.state-disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; background: var(--color-border-default); }
-    .input-field.state-focused { border-color: var(--color-primary-default); border-width: 2px; box-shadow: 0 0 0 3px rgba(30,64,175,0.15); }
+    .input-field.state-focused { border-color: var(--color-primary-default); border-width: 2px; box-shadow: 0 0 0 3px rgba(180,83,9,0.15); }
     .input-helper { font-size: 12px; line-height: 160%; color: var(--color-text-secondary); display: flex; align-items: center; gap: 4px; }
     .input-helper.error { color: var(--color-semantic-error); }
     .input-helper .material-symbols-rounded { font-size: 16px; }
@@ -98,7 +98,7 @@
     /* ===== CARD COMPONENT ===== */
     .card-component { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--color-surface-card); border-radius: 12px; box-shadow: var(--shadow-card); transition: all 0.25s ease; overflow: hidden; }
     .card-component:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
-    .card-image { width: 100%; height: 160px; background: linear-gradient(135deg, var(--color-primary-default) 0%, rgba(30,64,175,0.6) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .card-image { width: 100%; height: 160px; background: linear-gradient(135deg, var(--color-primary-default) 0%, rgba(180,83,9,0.6) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
     .card-image .material-symbols-rounded { font-size: 48px; color: #FFFFFF; }
     .card-title { font-size: 24px; font-weight: 600; line-height: 130%; color: var(--color-text-primary); }
     .card-body { font-size: 14px; font-weight: 400; line-height: 150%; color: var(--color-text-secondary); }
@@ -133,8 +133,8 @@
 
     /* ===== BADGES ===== */
     .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; }
-    .badge-primary { background: rgba(30,64,175,0.1); color: var(--color-primary-default); }
-    .badge-success { background: rgba(5,150,105,0.1); color: var(--color-semantic-success); }
+    .badge-primary { background: rgba(180,83,9,0.1); color: var(--color-primary-default); }
+    .badge-success { background: rgba(4,120,87,0.1); color: var(--color-semantic-success); }
     .badge-error { background: rgba(220,38,38,0.1); color: var(--color-semantic-error); }
 
     /* ===== SIDEBAR LAYOUT (Screen 3) ===== */
@@ -142,7 +142,7 @@
     .sidebar-nav { width: 260px; padding: 24px 16px; border-right: 1px solid var(--color-border-default); background: var(--color-surface-background); display: flex; flex-direction: column; gap: 4px; }
     .sidebar-nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; font-size: 14px; color: var(--color-text-secondary); cursor: pointer; transition: all 0.2s; }
     .sidebar-nav-item:hover { background: var(--color-surface-card); }
-    .sidebar-nav-item.active { background: rgba(30,64,175,0.08); color: var(--color-primary-default); font-weight: 600; }
+    .sidebar-nav-item.active { background: rgba(180,83,9,0.08); color: var(--color-primary-default); font-weight: 600; }
     .sidebar-nav-item .material-symbols-rounded { font-size: 22px; }
     .main-content { flex: 1; padding: 32px 48px; overflow-y: auto; }
 
@@ -158,7 +158,7 @@
     .action-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 32px; }
     .action-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
     .action-item:hover { background: var(--color-surface-card); }
-    .action-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(30,64,175,0.08); display: flex; align-items: center; justify-content: center; color: var(--color-primary-default); }
+    .action-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(180,83,9,0.08); display: flex; align-items: center; justify-content: center; color: var(--color-primary-default); }
     .action-text { flex: 1; }
     .action-arrow { color: var(--color-text-secondary); }
 
@@ -171,7 +171,7 @@
     /* ===== CHECKBOX ===== */
     .checkbox-wrapper { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .custom-checkbox { width: 20px; height: 20px; border: 2px solid var(--color-border-default); border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
-    .checkbox-wrapper:focus-within .custom-checkbox { box-shadow: 0 0 0 3px rgba(30,64,175,0.3); }
+    .checkbox-wrapper:focus-within .custom-checkbox { box-shadow: 0 0 0 3px rgba(180,83,9,0.3); }
     .custom-checkbox.checked { background: var(--color-primary-default); border-color: var(--color-primary-default); }
     .custom-checkbox .material-symbols-rounded { font-size: 16px; color: white; }
 
@@ -234,77 +234,77 @@
 
   <!-- ── Color Tokens ── -->
   <div class="showcase-section">
-    <div class="showcase-section-title">Tokeny kolorów — Light Mode</div>
+    <div class="showcase-section-title">Tokeny kolorów — Light Mode (Sunset Terracotta)</div>
     <div class="swatch-grid">
       <div class="swatch">
-        <div class="swatch-color" style="background:#1E40AF;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/primary/default</div><div class="swatch-hex">#1E40AF</div></div>
+        <div class="swatch-color" style="background:#B45309;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/default</div><div class="swatch-hex">#B45309</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#1E3A8A;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/primary/hover</div><div class="swatch-hex">#1E3A8A</div></div>
+        <div class="swatch-color" style="background:#92400E;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/hover</div><div class="swatch-hex">#92400E</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#FFFFFF; border: 1px solid #D1D5DB;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/surface/background</div><div class="swatch-hex">#FFFFFF</div></div>
+        <div class="swatch-color" style="background:#FFFBF5; border: 1px solid #D6D3D1;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/background</div><div class="swatch-hex">#FFFBF5</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#F8FAFC;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/surface/card</div><div class="swatch-hex">#F8FAFC</div></div>
+        <div class="swatch-color" style="background:#FEF7ED;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/card</div><div class="swatch-hex">#FEF7ED</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#111827;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/text/primary</div><div class="swatch-hex">#111827</div></div>
+        <div class="swatch-color" style="background:#1C1917;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/primary</div><div class="swatch-hex">#1C1917</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#6B7280;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/text/secondary</div><div class="swatch-hex">#6B7280</div></div>
+        <div class="swatch-color" style="background:#78716C;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/secondary</div><div class="swatch-hex">#78716C</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#DC2626;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/semantic/error</div><div class="swatch-hex">#DC2626</div></div>
+        <div class="swatch-color" style="background:#BE123C;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/error</div><div class="swatch-hex">#BE123C</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#059669;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/semantic/success</div><div class="swatch-hex">#059669</div></div>
+        <div class="swatch-color" style="background:#047857;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/success</div><div class="swatch-hex">#047857</div></div>
       </div>
     </div>
   </div>
 
   <div class="showcase-section">
-    <div class="showcase-section-title">Tokeny kolorów — Dark Mode</div>
+    <div class="showcase-section-title">Tokeny kolorów — Dark Mode (Midnight Gold)</div>
     <div class="swatch-grid">
       <div class="swatch">
-        <div class="swatch-color" style="background:#60A5FA;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/primary/default</div><div class="swatch-hex">#60A5FA</div></div>
+        <div class="swatch-color" style="background:#FBBF24;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/default</div><div class="swatch-hex">#FBBF24</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#93C5FD;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/primary/hover</div><div class="swatch-hex">#93C5FD</div></div>
+        <div class="swatch-color" style="background:#FCD34D;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/primary/hover</div><div class="swatch-hex">#FCD34D</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#0F172A;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/surface/background</div><div class="swatch-hex">#0F172A</div></div>
+        <div class="swatch-color" style="background:#1C1917;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/background</div><div class="swatch-hex">#1C1917</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#1E293B;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/surface/card</div><div class="swatch-hex">#1E293B</div></div>
+        <div class="swatch-color" style="background:#292524;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/surface/card</div><div class="swatch-hex">#292524</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#F9FAFB;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/text/primary</div><div class="swatch-hex">#F9FAFB</div></div>
+        <div class="swatch-color" style="background:#FAFAF9;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/primary</div><div class="swatch-hex">#FAFAF9</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#9CA3AF;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/text/secondary</div><div class="swatch-hex">#9CA3AF</div></div>
+        <div class="swatch-color" style="background:#A8A29E;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/text/secondary</div><div class="swatch-hex">#A8A29E</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#F87171;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/semantic/error</div><div class="swatch-hex">#F87171</div></div>
+        <div class="swatch-color" style="background:#FB7185;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/error</div><div class="swatch-hex">#FB7185</div></div>
       </div>
       <div class="swatch">
-        <div class="swatch-color" style="background:#34D399;"></div>
-        <div class="swatch-info"><div class="swatch-name">color/semantic/success</div><div class="swatch-hex">#34D399</div></div>
+        <div class="swatch-color" style="background:#6EE7B7;"></div>
+        <div class="swatch-info"><div class="swatch-name">color/semantic/success</div><div class="swatch-hex">#6EE7B7</div></div>
       </div>
     </div>
   </div>
@@ -483,7 +483,7 @@
   <!-- Cards grid -->
   <div class="cards-grid">
     <div class="card-component">
-      <div class="card-image" style="background:linear-gradient(135deg,#1E40AF,#3B82F6);"><span class="material-symbols-rounded">description</span></div>
+      <div class="card-image" style="background:linear-gradient(135deg,#B45309,#F59E0B);"><span class="material-symbols-rounded">description</span></div>
       <div class="card-title">Raport kwartalny Q1</div>
       <div class="card-body">Przygotuj analizę wyników sprzedaży i prognozę na Q2 2026. Termin: 15 marca.</div>
       <div class="card-footer">
@@ -492,7 +492,7 @@
       </div>
     </div>
     <div class="card-component">
-      <div class="card-image" style="background:linear-gradient(135deg,#059669,#34D399);"><span class="material-symbols-rounded">groups</span></div>
+      <div class="card-image" style="background:linear-gradient(135deg,#0F766E,#5EEAD4);"><span class="material-symbols-rounded">groups</span></div>
       <div class="card-title">Spotkanie projektowe</div>
       <div class="card-body">Omówienie statusu wdrożenia modułu płatności z zespołem deweloperskim.</div>
       <div class="card-footer">
@@ -501,7 +501,7 @@
       </div>
     </div>
     <div class="card-component">
-      <div class="card-image" style="background:linear-gradient(135deg,#7C3AED,#A78BFA);"><span class="material-symbols-rounded">code</span></div>
+      <div class="card-image" style="background:linear-gradient(135deg,#9F1239,#FB7185);"><span class="material-symbols-rounded">code</span></div>
       <div class="card-title">Dokumentacja API</div>
       <div class="card-body">Zaktualizuj dokumentację endpointów REST po ostatnim refaktorze backendu.</div>
       <div class="card-footer">
@@ -661,7 +661,7 @@
           </div>
 
           <!-- Error message (hidden, shown on submit) -->
-          <div id="form-error" style="display:none;padding:12px 16px;background:rgba(220,38,38,0.08);border:1px solid var(--color-semantic-error);border-radius:8px;color:var(--color-semantic-error);font-size:14px;display:none;align-items:center;gap:8px;">
+          <div id="form-error" style="display:none;padding:12px 16px;background:rgba(190,18,60,0.08);border:1px solid var(--color-semantic-error);border-radius:8px;color:var(--color-semantic-error);font-size:14px;display:none;align-items:center;gap:8px;">
             <span class="material-symbols-rounded" style="font-size:20px;">error</span>
             <span>Popraw zaznaczone pola, aby kontynuować rejestrację.</span>
           </div>
