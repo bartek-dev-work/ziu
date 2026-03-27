@@ -1,23 +1,25 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useReducer, ReactNode } from 'react';
+import { Todo, TodoAction } from '../types/todo.types';
+import { todoReducer } from '../reducers/todoReducer';
 
-interface ThemeContextType {
-  theme:    'light' | 'dark';
-  setTheme: (t: 'light' | 'dark') => void;
+interface TodoContextType {
+  state: { todos: Todo[] };
+  dispatch: React.Dispatch<TodoAction>;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const TodoContext = createContext<TodoContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+export function TodoProvider({ children }: { children: ReactNode }) {
+  const [todos, dispatch] = useReducer(todoReducer, []);
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <TodoContext.Provider value={{ state: { todos }, dispatch }}>
       {children}
-    </ThemeContext.Provider>
+    </TodoContext.Provider>
   );
 }
 
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('Brak ThemeProvider');
+export function useTodoContext() {
+  const ctx = useContext(TodoContext);
+  if (!ctx) throw new Error('Brak TodoProvider');
   return ctx;
 }

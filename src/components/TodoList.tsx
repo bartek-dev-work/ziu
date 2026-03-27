@@ -1,34 +1,75 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { Todo } from '../types/todo.types';
-import { TodoItem } from './TodoItem';
+import { useMemo } from 'react';
+import {
+  List, ListItem, ListItemText, ListItemIcon,
+  Checkbox, IconButton, Typography, Paper, Chip
+} from '@mui/material';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import { Todo, FilterType } from '../types/todo.types';
 
 interface TodoListProps {
-  todos: Todo[];
+  todos:    Todo[];
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
-  onEdit: (id: string, title: string) => void;
+  filter?:  FilterType;
 }
 
-export function TodoList({ todos, onToggle, onDelete, onEdit }: TodoListProps) {
-  if (todos.length === 0) {
-    return <p style={{ textAlign: 'center', color: '#999' }}>Brak zadań do wyświetlenia</p>;
+export default function TodoList({ todos, onToggle, onDelete, filter = 'all' }: TodoListProps) {
+  // TODO 1: filtrowanie z useMemo
+  const filteredTodos = useMemo(() => {
+    switch (filter) {
+      case 'active':    return todos.filter(t => !t.completed);
+      case 'completed': return todos.filter(t => t.completed);
+      default:          return todos;
+    }
+  }, [todos, filter]);
+
+  if (filteredTodos.length === 0) {
+    return (
+      <Typography color='text.secondary' textAlign='center' sx={{ mt: 4 }}>
+        Brak zadań. Dodaj pierwsze!
+      </Typography>
+    );
   }
 
   return (
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-      <AnimatePresence>
-        {todos.map(todo => (
-          <motion.li
+    <Paper variant='outlined' sx={{ overflow: 'hidden' }}>
+      <List disablePadding>
+        {filteredTodos.map((todo, idx) => (
+          <ListItem
             key={todo.id}
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, x: 48 }}
-            transition={{ duration: 0.22 }}
+            divider={idx < filteredTodos.length - 1}
+            sx={{ bgcolor: todo.completed ? 'action.hover' : 'background.paper' }}
+            secondaryAction={
+              <IconButton
+                edge='end'
+                color='error'
+                onClick={() => onDelete(todo.id)}
+                aria-label='Usuń zadanie'
+              >
+                <DeleteOutlineIcon />
+              </IconButton>
+            }
           >
-            <TodoItem todo={todo} onToggle={onToggle} onDelete={onDelete} onEdit={onEdit} />
-          </motion.li>
+            <ListItemIcon>
+              <Checkbox
+                checked={todo.completed}
+                onChange={() => onToggle(todo.id)}
+                inputProps={{ 'aria-label': todo.title }}
+              />
+            </ListItemIcon>
+            <ListItemText
+              primary={todo.title}
+              sx={{
+                textDecoration: todo.completed ? 'line-through' : 'none',
+                color: todo.completed ? 'text.disabled' : 'text.primary',
+              }}
+            />
+            {todo.completed && (
+              <Chip label='Ukończone' size='small' color='success' sx={{ mr: 1 }} />
+            )}
+          </ListItem>
         ))}
-      </AnimatePresence>
-    </ul>
+      </List>
+    </Paper>
   );
 }
