@@ -1,7 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { ThemeProvider, CssBaseline } from '@mui/material';
-import muiTheme from './theme/muiTheme';
 import { TodoProvider } from './context/TodoContext';
 import App from './App';
 
@@ -13,11 +11,8 @@ import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <ThemeProvider theme={muiTheme}>
-      <CssBaseline />
-      <TodoProvider>
-        <App />
-      </TodoProvider>
-    </ThemeProvider>
+    <TodoProvider>
+      <App />
+    </TodoProvider>
   </React.StrictMode>
 );

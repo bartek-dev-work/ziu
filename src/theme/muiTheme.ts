@@ -1,6 +1,6 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme, type ThemeOptions } from '@mui/material/styles';
 
-const muiTheme = createTheme({
+export const muiThemeOptions: ThemeOptions = {
   palette: {
     primary: {
       main:         '#1565C0',
@@ -15,10 +15,6 @@ const muiTheme = createTheme({
     },
     success:    { main: '#2E7D32' },
     error:      { main: '#B71C1C' },
-    background: {
-      default: '#F5F7FA',
-      paper:   '#FFFFFF',
-    },
   },
   typography: {
     fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
@@ -47,6 +43,8 @@ const muiTheme = createTheme({
       },
     },
   },
-});
+};
+
+const muiTheme = createTheme(muiThemeOptions);
 
 export default muiTheme;
