@@ -1,0 +1,100 @@
+/* Lab 6 - Collapsible navigation (mobile-first)
+ * Mobile: hamburger + ukryte menu
+ * Desktop (>=768px): pełna pozioma nawigacja
+ */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: #0043ff;
+  color: #fff;
+  position: relative;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.nav__logo {
+  font-weight: 700;
+  font-size: var(--font-h3);
+  letter-spacing: 0.02em;
+}
+
+/* Hamburger - widoczny tylko na mobile */
+.nav__hamburger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;   /* WCAG 2.5.5 - touch target >= 44x44 */
+  height: 44px;
+  padding: 12px 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nav__hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+.nav__menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;        /* mobile: ukryte do czasu otwarcia */
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  order: 3;             /* poniżej logo + hamburgera */
+}
+
+.nav__menu--open {
+  display: flex;        /* hamburger toggle */
+}
+
+.nav__menu a {
+  display: block;
+  padding: 12px 8px;    /* min 44px touch height razem z line-height */
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: var(--font-body);
+}
+
+.nav__menu a:hover,
+.nav__menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+/* Tablet i desktop: pełna pozioma nawigacja */
+@media (min-width: 768px) {
+  .nav__hamburger {
+    display: none;
+  }
+
+  .nav__menu {
+    display: flex;            /* zawsze widoczne */
+    flex-direction: row;
+    width: auto;
+    gap: var(--space-md);
+    order: 0;
+  }
+}
+
+/* Zablokuj scroll body kiedy menu otwarte (uses :has) */
+body:has(.nav__menu--open) {
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  body:has(.nav__menu--open) {
+    overflow: auto;
+  }
+}

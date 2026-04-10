@@ -12,9 +12,10 @@ import TodoList from './components/TodoList';
 import TodoInputTailwind from './components/TodoInput.tailwind';
 import TodoListTailwind from './components/TodoList.tailwind';
 import DashboardLayout from './components/dashboard/DashboardLayout';
+import ResponsivePage from './components/ResponsivePage';
 import { muiThemeOptions } from './theme/muiTheme';
 
-type View = 'todos' | 'dashboard' | 'tailwind';
+type View = 'todos' | 'dashboard' | 'tailwind' | 'responsive';
 
 export default function App() {
   const { state, dispatch } = useTodoContext();
@@ -71,11 +72,22 @@ export default function App() {
         <ToggleButton value='todos'>MUI</ToggleButton>
         <ToggleButton value='dashboard'>Dashboard</ToggleButton>
         <ToggleButton value='tailwind'>Tailwind</ToggleButton>
+        <ToggleButton value='responsive'>Responsive</ToggleButton>
       </ToggleButtonGroup>
     </Box>
   );
 
   const content = (() => {
+    if (view === 'responsive') {
+      return (
+        <Box>
+          {viewSwitcher}
+          {darkModeToggle}
+          <ResponsivePage />
+        </Box>
+      );
+    }
+
     if (view === 'dashboard') {
       return (
         <Box>

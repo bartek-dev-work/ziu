@@ -1,0 +1,30 @@
+/* Lab 6 - Fluid typography z clamp()
+ * clamp(min, preferred, max) eliminuje skokowe zmiany rozmiarów czcionek
+ * między breakpointami. Działa płynnie zamiast media queries.
+ */
+:root {
+  /* Nagłówki */
+  --font-h1:    clamp(1.5rem,   4vw, 2.5rem);
+  --font-h2:    clamp(1.25rem,  3vw, 2rem);
+  --font-h3:    clamp(1.125rem, 2.5vw, 1.5rem);
+
+  /* Tekst podstawowy: min 14px, preferowane 2.5vw, max 18px */
+  --font-body:  clamp(0.875rem, 2.5vw, 1.125rem);
+
+  /* Metadane / drobny tekst kart */
+  --font-small: clamp(0.75rem,  1.5vw, 0.875rem);
+
+  /* Płynne odstępy */
+  --space-sm:   clamp(0.5rem,  1.5vw, 0.75rem);
+  --space-md:   clamp(0.75rem, 2vw,   1.25rem);
+  --space-lg:   clamp(1rem,    3vw,   2rem);
+}
+
+.fluid h1   { font-size: var(--font-h1);   line-height: 1.2; }
+.fluid h2   { font-size: var(--font-h2);   line-height: 1.25; }
+.fluid h3   { font-size: var(--font-h3);   line-height: 1.3; }
+.fluid p,
+.fluid li,
+.fluid body { font-size: var(--font-body); line-height: 1.5; }
+.fluid small,
+.fluid .meta { font-size: var(--font-small); }

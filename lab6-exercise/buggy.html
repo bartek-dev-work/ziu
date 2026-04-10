@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- BUG 1: Brak <meta name="viewport"> - przeglądarka mobilna zoomuje stronę x3 -->
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+<title>TodoApp - cwiczenie (BUGGY)</title>
+<style>
+
+/* BUG 2: Stale px zamiast rem - nie skaluje sie z preferencjami uzytkownika */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 12px; /* powinno byc 1rem lub clamp() */
+  background: #f2f4f8;
+}
+
+h1 { font-size: 20px; } /* powinno byc clamp(1.25rem, 3vw, 2rem) */
+h2 { font-size: 16px; } /* powinno byc clamp(1rem, 2vw, 1.5rem) */
+
+/* BUG 3: overflow: hidden na body - blokuje scroll na urzadzeniach mobilnych */
+body {
+  overflow: hidden; /* powinno byc overflow-x: hidden lub usunac */
+}
+
+/* BUG 4: Nawigacja bez media query - wylewa sie poza ekran na mobile */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0043ff;
+  padding: 12px 24px;
+}
+
+.nav__logo {
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.nav__links {
+  display: flex; /* na mobile powinno byc display: none + hamburger */
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__links a {
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* BUG 5: Za male touch targets - WCAG 2.5.5 wymaga min. 44x44px */
+.btn-icon {
+  width: 24px;  /* powinno byc min-width: 44px */
+  height: 24px; /* powinno byc min-height: 44px */
+  background: #f8b914;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- reszta stylow --- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* brak responsywnosci */
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.task-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.task-card__title {
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+.task-card__meta {
+  font-size: 11px; /* powiazane z BUG 2 */
+  color: #888;
+}
+
+.task-card__actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__logo">TodoApp</div>
+  <ul class="nav__links">
+    <li><a href="#">Zadania</a></li>
+    <li><a href="#">Kategorie</a></li>
+    <li><a href="#">Ustawienia</a></li>
+    <li><a href="#">Profil</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>Moje zadania</h1>
+  <h2>Na dzis</h2>
+
+  <div class="task-grid">
+
+    <div class="task-card">
+      <p class="task-card__title">Zaprojektowac onboarding</p>
+      <p class="task-card__meta">Termin: 12.04.2026 - Priorytet: wysoki</p>
+      <div class="task-card__actions">
+        <button class="btn-icon" title="Edytuj">E</button>
+        <button class="btn-icon" title="Usun">X</button>
+        <button class="btn-icon" title="Ukoncz">V</button>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <p class="task-card__title">Code review - komponent Nav</p>
+      <p class="task-card__meta">Termin: 13.04.2026 - Priorytet: sredni</p>
+      <div class="task-card__actions">
+        <button class="btn-icon" title="Edytuj">E</button>
+        <button class="btn-icon" title="Usun">X</button>
+        <button class="btn-icon" title="Ukoncz">V</button>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <p class="task-card__title">Napisac testy jednostkowe</p>
+      <p class="task-card__meta">Termin: 15.04.2026 - Priorytet: niski</p>
+      <div class="task-card__actions">
+        <button class="btn-icon" title="Edytuj">E</button>
+        <button class="btn-icon" title="Usun">X</button>
+        <button class="btn-icon" title="Ukoncz">V</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

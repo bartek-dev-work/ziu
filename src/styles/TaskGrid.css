@@ -1,0 +1,182 @@
+/* Lab 6 - Responsywna siatka kart bez media queries
+ * auto-fit + minmax pozwala układowi automatycznie dobrać liczbę kolumn.
+ * aspect-ratio + object-fit zastępują padding-hack.
+ */
+
+.responsive-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.responsive-page h1 {
+  font-size: var(--font-h1);
+  margin-bottom: var(--space-sm);
+}
+
+.responsive-page h2 {
+  font-size: var(--font-h2);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.responsive-page p {
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.task-grid {
+  display: grid;
+  /* auto-fit + minmax: zero hardkodowanych szerokości */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin-top: var(--space-md);
+
+  /* Container query parent - karty mogą reagować na własną szerokość */
+  container-type: inline-size;
+  container-name: task-grid;
+}
+
+.task-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.task-card__thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;       /* Lab 6: zastępuje padding-top: 56.25% */
+  object-fit: cover;          /* przytnij, zachowaj proporcje */
+  object-position: center;
+  display: block;
+  background: #e3f2fd;
+}
+
+.task-card__body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.task-card__title {
+  font-size: var(--font-h3);
+  font-weight: 700;
+  margin: 0;
+  color: #102a43;
+}
+
+.task-card__desc {
+  font-size: var(--font-body);
+  color: #486581;
+  margin: 0;
+  flex: 1;
+}
+
+.task-card__meta {
+  font-size: var(--font-small);
+  color: #829ab1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.task-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+.task-card__actions button {
+  /* WCAG 2.5.5 - touch target >= 44x44 */
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f0f4f8;
+  color: #102a43;
+  cursor: pointer;
+  font-size: var(--font-small);
+}
+
+.task-card__actions button:hover {
+  background: #d9e2ec;
+}
+
+.task-card__actions .primary {
+  background: #1565C0;
+  color: #fff;
+}
+
+.task-card__actions .primary:hover {
+  background: #0D47A1;
+}
+
+/* Container query: jeśli karta ma >= 360px szerokości, układaj jak wiersz */
+@container task-grid (min-width: 720px) {
+  .task-card.compact {
+    flex-direction: row;
+  }
+  .task-card.compact .task-card__thumbnail {
+    width: 40%;
+    aspect-ratio: 1;
+  }
+}
+
+/* Globalne breakpointy strony */
+@media (min-width: 768px) {
+  .responsive-page {
+    padding: var(--space-lg);
+  }
+}
+
+/* :has() — karta z badge "high" dostaje czerwoną ramkę */
+.task-card:has(.badge-high) {
+  border-left: 4px solid #B71C1C;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-small);
+  font-weight: 600;
+}
+.badge-high   { background: #fde2e2; color: #B71C1C; }
+.badge-medium { background: #fff3e0; color: #E65100; }
+.badge-low    { background: #e8f5e9; color: #2E7D32; }
+
+/* @media print - lista zadań do wydruku / PDF */
+@media print {
+  .nav,
+  .no-print { display: none !important; }
+
+  body { background: #fff; color: #000; }
+
+  .responsive-page { max-width: 100%; padding: 0; }
+
+  .task-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .task-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .task-card__thumbnail { display: none; }
+}
