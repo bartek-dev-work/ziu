@@ -13,9 +13,10 @@ import TodoInputTailwind from './components/TodoInput.tailwind';
 import TodoListTailwind from './components/TodoList.tailwind';
 import DashboardLayout from './components/dashboard/DashboardLayout';
 import ResponsivePage from './components/ResponsivePage';
+import MultiStepForm from './components/registration/MultiStepForm';
 import { muiThemeOptions } from './theme/muiTheme';
 
-type View = 'todos' | 'dashboard' | 'tailwind' | 'responsive';
+type View = 'todos' | 'dashboard' | 'tailwind' | 'responsive' | 'register';
 
 export default function App() {
   const { state, dispatch } = useTodoContext();
@@ -73,11 +74,22 @@ export default function App() {
         <ToggleButton value='dashboard'>Dashboard</ToggleButton>
         <ToggleButton value='tailwind'>Tailwind</ToggleButton>
         <ToggleButton value='responsive'>Responsive</ToggleButton>
+        <ToggleButton value='register'>Rejestracja</ToggleButton>
       </ToggleButtonGroup>
     </Box>
   );
 
   const content = (() => {
+    if (view === 'register') {
+      return (
+        <Box sx={{ minHeight: '100vh' }}>
+          {viewSwitcher}
+          {darkModeToggle}
+          <MultiStepForm />
+        </Box>
+      );
+    }
+
     if (view === 'responsive') {
       return (
         <Box>
