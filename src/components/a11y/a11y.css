@@ -1,0 +1,249 @@
+/* Lab 8 - dostępność (WCAG 2.1 AA) */
+
+/* Skip link — widoczny dopiero przy fokusie klawiaturowym */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #0043ff;
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 9999;
+  font-weight: bold;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+/* Klasa ukrywająca wizualnie, dostępna dla czytników */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.a11y-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #1a1a1a;
+}
+
+.a11y-header {
+  background: #0043ff;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+.a11y-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.a11y-nav {
+  background: #002db3;
+  padding: 8px 24px;
+}
+
+.a11y-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.a11y-nav a {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  min-height: 44px;
+}
+
+.a11y-nav a:hover,
+.a11y-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  outline: 3px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.a11y-main {
+  flex: 1;
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.a11y-main:focus { outline: none; }
+
+.a11y-main > section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.a11y-main h2 { margin-top: 0; }
+
+/* Wyszukiwarka */
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-form label { font-weight: 600; }
+
+.search-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input[type="search"] {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid #c0c4cc;
+  border-radius: 6px;
+}
+
+.search-form input[type="search"]:focus {
+  outline: 3px solid #0043ff;
+  outline-offset: 2px;
+  border-color: #0043ff;
+}
+
+.search-form button[type="submit"],
+.open-modal-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #0043ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.search-form button[type="submit"]:hover,
+.open-modal-btn:hover {
+  background: #002db3;
+}
+
+.search-results-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.search-results-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.search-results-list a { color: #0043ff; }
+
+.search-empty {
+  margin-top: 16px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Lista zadań */
+.task-list {
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.task-list li {
+  padding: 4px 0;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+}
+
+.modal-content {
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 { margin: 0 0 12px; }
+
+.modal-content label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.modal-content input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-size: 1rem;
+  border: 2px solid #c0c4cc;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.modal-content input[type="text"]:focus {
+  outline: 3px solid #0043ff;
+  outline-offset: 2px;
+  border-color: #0043ff;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.modal-actions button,
+.modal-content > div > button {
+  padding: 8px 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 44px;
+  background: #0043ff;
+  color: #fff;
+}
+
+/* Globalny widoczny focus */
+.a11y-page :focus-visible {
+  outline: 3px solid #ffd54f;
+  outline-offset: 2px;
+}
