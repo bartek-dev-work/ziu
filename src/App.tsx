@@ -15,9 +15,10 @@ import DashboardLayout from './components/dashboard/DashboardLayout';
 import ResponsivePage from './components/ResponsivePage';
 import MultiStepForm from './components/registration/MultiStepForm';
 import AccessibilityDemo from './components/a11y/AccessibilityDemo';
+import { MovieBrowser } from './lab9/components/MovieBrowser';
 import { muiThemeOptions } from './theme/muiTheme';
 
-type View = 'todos' | 'dashboard' | 'tailwind' | 'responsive' | 'register' | 'a11y';
+type View = 'todos' | 'dashboard' | 'tailwind' | 'responsive' | 'register' | 'a11y' | 'movies';
 
 export default function App() {
   const { state, dispatch } = useTodoContext();
@@ -77,11 +78,22 @@ export default function App() {
         <ToggleButton value='responsive'>Responsive</ToggleButton>
         <ToggleButton value='register'>Rejestracja</ToggleButton>
         <ToggleButton value='a11y'>A11Y</ToggleButton>
+        <ToggleButton value='movies'>Movies</ToggleButton>
       </ToggleButtonGroup>
     </Box>
   );
 
   const content = (() => {
+    if (view === 'movies') {
+      return (
+        <Box sx={{ minHeight: '100vh' }}>
+          {viewSwitcher}
+          {darkModeToggle}
+          <MovieBrowser />
+        </Box>
+      );
+    }
+
     if (view === 'a11y') {
       return (
         <Box>
