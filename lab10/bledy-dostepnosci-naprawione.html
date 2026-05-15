@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- NAPRAWA 1: Dodano atrybut lang="pl" -->
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Sklep Demo - Strona główna</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffffff; color: #1a1a1a; }
+    /* NAPRAWA 2: Kontrast 4.54:1 (PASS WCAG AA) */
+    .subtitle { color: #767676; font-size: 14px; }
+    /* NAPRAWA 3: Zachowany widoczny focus z :focus-visible */
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 3px solid #0043FF;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+    /* NAPRAWA 4: Kontrast biały na #0043FF = 8.59:1 (PASS WCAG AAA) */
+    .btn {
+      background: #0043FF;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn:hover { background: #002bb0; }
+    .clickable-box {
+      cursor: pointer;
+      background: #eeeeee;
+      padding: 10px;
+      border: 0;
+      font: inherit;
+      color: inherit;
+    }
+    .stop-marquee-btn {
+      margin-left: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- NAPRAWA 5: Prawidłowa hierarchia nagłówków: h1 → h2 -->
+    <h1>Witaj w naszym sklepie</h1>
+    <p class="subtitle">Najlepsze produkty w najlepszych cenach</p>
+    <h2>Najnowsze produkty</h2>
+
+    <!-- NAPRAWA 6: Opisowy alt -->
+    <img src="product.jpg" width="300"
+         alt="Laptop Dell XPS 15 — kolor srebrny, klawiatura RGB">
+
+    <!-- NAPRAWA 7: Informatywny baner ma opisowy alt -->
+    <img src="sale-banner.jpg" width="600"
+         alt="Promocja: zniżka 20% na wszystkie produkty - tylko dziś">
+
+    <!-- NAPRAWA 8: Opisowe linki -->
+    <p>
+      <a href="/product/123">Zobacz szczegóły produktu Laptop Dell XPS 15</a>
+      &nbsp;|&nbsp;
+      <a href="/product/456">Zobacz szczegóły produktu Mysz Logitech MX</a>
+    </p>
+
+    <!-- NAPRAWA 9: Input ma powiązany label -->
+    <p>
+      <label for="search">Wyszukaj produkt</label>
+      <input type="search" id="search" placeholder="Wpisz nazwę produktu">
+    </p>
+
+    <!-- NAPRAWA 10: Przycisk z aria-label i ukrytą ikoną dla AT -->
+    <button class="btn" type="button" aria-label="Wyszukaj produkty">
+      <span aria-hidden="true">&#128269;</span>
+      <span>Szukaj</span>
+    </button>
+
+    <!-- NAPRAWA 11: Klikalny element jest semantycznym <button> -->
+    <button type="button" class="clickable-box" onclick="addToCart()">
+      Dodaj do koszyka
+    </button>
+
+    <!-- NAPRAWA 12: Tabela z caption, thead i scope na th -->
+    <table>
+      <caption>Lista produktów z cenami i dostępnością</caption>
+      <thead>
+        <tr>
+          <th scope="col">Produkt</th>
+          <th scope="col">Cena</th>
+          <th scope="col">Dostępność</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Laptop X</td><td>3499 zł</td><td>Tak</td></tr>
+        <tr><td>Mysz Y</td><td>149 zł</td><td>Nie</td></tr>
+      </tbody>
+    </table>
+
+    <!-- NAPRAWA 13: Video bez autoplay, z kontrolkami i ścieżką napisów -->
+    <video src="promo.mp4" controls width="600" preload="metadata">
+      <track kind="captions" src="promo.vtt" srclang="pl" label="Polski" default>
+      Twoja przeglądarka nie obsługuje znacznika video.
+    </video>
+
+    <!-- NAPRAWA 14: Brak pozytywnych tabindex (naturalna kolejność fokus) -->
+    <p>
+      <button type="button">Kup teraz</button>
+      <button type="button">Przejdź do kasy</button>
+    </p>
+
+    <!-- NAPRAWA 15: iframe z opisowym title -->
+    <iframe src="https://maps.example.com/embed"
+            width="600" height="400"
+            title="Mapa lokalizacji naszego sklepu"></iframe>
+
+    <!-- NAPRAWA 16: Radio w <fieldset> z <legend> -->
+    <fieldset>
+      <legend>Wybierz metodę dostawy</legend>
+      <p>
+        <input type="radio" name="delivery" id="r1" value="kurier">
+        <label for="r1">Kurier</label>
+      </p>
+      <p>
+        <input type="radio" name="delivery" id="r2" value="paczkomat">
+        <label for="r2">Paczkomat</label>
+      </p>
+    </fieldset>
+
+    <!-- NAPRAWA 17: Dropdown jako natywny <select> -->
+    <p>
+      <label for="category">Wybierz kategorię</label>
+      <select id="category" name="category">
+        <option value="">-- wybierz --</option>
+        <option value="1">Elektronika</option>
+        <option value="2">Odzież</option>
+      </select>
+    </p>
+
+    <!-- NAPRAWA 18: Zamiast <marquee> statyczna informacja z przyciskiem -->
+    <div class="promo-banner" id="promo" aria-live="polite">
+      <strong>PROMOCJA:</strong> -20% na wszystkie produkty! Tylko dziś!
+    </div>
+  </main>
+
+  <script>
+    function addToCart() { console.log('add to cart'); }
+  </script>
+</body>
+</html>

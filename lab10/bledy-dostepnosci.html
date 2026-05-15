@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- BŁĄD 1: Brak atrybutu lang na <html> -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sklep Demo - Strona główna</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffffff; }
+    /* BŁĄD 2: Zbyt niski kontrast – #aaaaaa na białym tle (ratio ≈2.3:1) */
+    .subtitle { color: #aaaaaa; font-size: 14px; }
+    /* BŁĄD 3: Ukrycie wskaźnika fokus – brak widocznego fokus klawiatury */
+    button, a, input { outline: none; }
+    /* BŁĄD 4: Niski kontrast na przycisku (#6699FF na #0043FF ≈ 1.6:1) */
+    .btn { background: #0043FF; color: #6699FF; padding: 10px 20px; border: none; }
+  </style>
+</head>
+<body>
+
+  <!-- BŁĄD 5: Pominięte poziomy nagłówków – przejście z h1 bezpośrednio do h4 -->
+  <h1>Witaj w naszym sklepie</h1>
+  <p class="subtitle">Najlepsze produkty w najlepszych cenach</p>
+  <h4>Najnowsze produkty</h4>
+
+  <!-- BŁĄD 6: Brak atrybutu alt na obrazie -->
+  <img src="product.jpg" width="300">
+
+  <!-- BŁĄD 7: Pusty alt="" na obrazie informatywnym (baner promocyjny) -->
+  <img src="sale-banner.jpg" alt="" width="600">
+
+  <!-- BŁĄD 8: Linki z nieopisowym tekstem -->
+  <a href="/product/123">Kliknij tutaj</a>
+  <a href="/product/456">Więcej</a>
+
+  <!-- BŁĄD 9: Input bez powiązanego elementu <label> -->
+  <input type="text" id="search" placeholder="Szukaj...">
+
+  <!-- BŁĄD 10: Przycisk bez dostępnej nazwy (tylko emoji, brak tekstu/aria-label) -->
+  <button class="btn">&#128269;</button>
+
+  <!-- BŁĄD 11: Klikalny <div> – nieosiągalny klawiaturą, brak roli -->
+  <div onclick="addToCart()" style="cursor:pointer; background:#eee; padding:10px;">
+    Dodaj do koszyka
+  </div>
+
+  <!-- BŁĄD 12: Tabela danych bez nagłówków <th> i scope -->
+  <table border="1">
+    <tr><td>Produkt</td><td>Cena</td><td>Dostępność</td></tr>
+    <tr><td>Laptop X</td><td>3499 zł</td><td>Tak</td></tr>
+    <tr><td>Mysz Y</td><td>149 zł</td><td>Nie</td></tr>
+  </table>
+
+  <!-- BŁĄD 13: Video z autoplay i loop, bez kontrolek i napisów -->
+  <video src="promo.mp4" autoplay loop width="600"></video>
+
+  <!-- BŁĄD 14: Pozytywne wartości tabindex zaburzają naturalną kolejność fokus -->
+  <button tabindex="5">Kup teraz</button>
+  <button tabindex="1">Przejdź do kasy</button>
+
+  <!-- BŁĄD 15: iframe bez atrybutu title -->
+  <iframe src="https://maps.example.com/embed" width="600" height="400"></iframe>
+
+  <!-- BŁĄD 16: Grupa radio bez <fieldset> i <legend> -->
+  <div>
+    <p>Metoda dostawy:</p>
+    <input type="radio" name="delivery" id="r1">
+    <label for="r1">Kurier</label>
+    <input type="radio" name="delivery" id="r2">
+    <label for="r2">Paczkomat</label>
+  </div>
+
+  <!-- BŁĄD 17: Niestandardowy widget dropdown bez ról ARIA i zarządzania fokusem -->
+  <div class="dropdown" onclick="toggleDropdown()"
+       style="border:1px solid #ccc; padding:8px; cursor:pointer;">
+    Wybierz kategorię ▼
+    <div class="dropdown-menu" style="display:none;">
+      <div onclick="select(1)">Elektronika</div>
+      <div onclick="select(2)">Odzież</div>
+    </div>
+  </div>
+
+  <!-- BŁĄD 18: <marquee> – ruchoma treść bez możliwości zatrzymania przez użytkownika -->
+  <marquee>PROMOCJA: -20% na wszystkie produkty! Tylko dziś!</marquee>
+
+  <script>
+    function addToCart() { console.log('add to cart'); }
+    function toggleDropdown() {
+      var menu = document.querySelector('.dropdown-menu');
+      menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+    }
+    function select(i) { console.log('selected', i); }
+  </script>
+</body>
+</html>
