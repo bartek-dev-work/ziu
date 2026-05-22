@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useFavorites } from '../hooks/useFavorites';
 import type { Movie } from '../hooks/useFetchMovies';
 import { TMDB_IMG_BASE } from '../api/tmdbClient';
@@ -6,41 +7,45 @@ import { TMDB_IMG_BASE } from '../api/tmdbClient';
 interface Props {
   movie: Movie;
   onSelect?: (id: number) => void;
+  onFavoriteChange?: (movie: Movie, nextIsFav: boolean) => void;
+  asMotion?: boolean;
 }
 
-export function MovieCard({ movie, onSelect }: Props) {
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const reducedVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+};
+
+export function MovieCard({ movie, onSelect, onFavoriteChange, asMotion = false }: Props) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const [optimisticFav, setOptimisticFav] = useState<boolean | null>(null);
+  const shouldReduce = useReducedMotion();
 
   const displayedFav = optimisticFav ?? isFavorite(movie.id);
 
   const handleToggle = useCallback(
     async (e: React.MouseEvent) => {
       e.stopPropagation();
-      setOptimisticFav(!displayedFav);
+      const next = !displayedFav;
+      setOptimisticFav(next);
       try {
         await toggleFavorite(movie);
         setOptimisticFav(null);
+        onFavoriteChange?.(movie, next);
       } catch {
         setOptimisticFav(null);
       }
     },
-    [displayedFav, toggleFavorite, movie]
+    [displayedFav, toggleFavorite, movie, onFavoriteChange]
   );
 
-  return (
-    <div
-      className='movie-card'
-      onClick={() => onSelect?.(movie.id)}
-      role='button'
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect?.(movie.id);
-        }
-      }}
-    >
+  const inner = (
+    <>
       {movie.poster_path ? (
         <img
           src={`${TMDB_IMG_BASE}${movie.poster_path}`}
@@ -64,6 +69,32 @@ export function MovieCard({ movie, onSelect }: Props) {
           {movie.vote_average?.toFixed(1) ?? '0.0'}
         </p>
       </div>
-    </div>
+    </>
   );
+
+  const commonProps = {
+    className: 'movie-card',
+    onClick: () => onSelect?.(movie.id),
+    role: 'button',
+    tabIndex: 0,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onSelect?.(movie.id);
+      }
+    },
+  };
+
+  if (asMotion) {
+    return (
+      <motion.div
+        {...commonProps}
+        variants={shouldReduce ? reducedVariants : itemVariants}
+      >
+        {inner}
+      </motion.div>
+    );
+  }
+
+  return <div {...commonProps}>{inner}</div>;
 }

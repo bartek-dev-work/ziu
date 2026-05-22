@@ -1,16 +1,32 @@
 import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useInfiniteMovies } from '../hooks/useInfiniteMovies';
 import { MovieCard } from './MovieCard';
 import { SkeletonCard } from './SkeletonCard';
 import { ErrorBanner } from './ErrorBanner';
 import { EmptyState } from './EmptyState';
+import type { Movie } from '../hooks/useFetchMovies';
 
 interface Props {
   query?: string;
   onSelect?: (id: number) => void;
+  onFavoriteChange?: (movie: Movie, nextIsFav: boolean) => void;
 }
 
-export function InfiniteMovieList({ query = '', onSelect }: Props) {
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.05, delayChildren: 0.04 },
+  },
+};
+
+const reducedContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.15 } },
+};
+
+export function InfiniteMovieList({ query = '', onSelect, onFavoriteChange }: Props) {
   const {
     data,
     fetchNextPage,
@@ -23,6 +39,7 @@ export function InfiniteMovieList({ query = '', onSelect }: Props) {
   } = useInfiniteMovies(query);
 
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const shouldReduce = useReducedMotion();
 
   useEffect(() => {
     const node = sentinelRef.current;
@@ -63,15 +80,26 @@ export function InfiniteMovieList({ query = '', onSelect }: Props) {
 
   return (
     <>
-      <div className='mb-grid'>
+      <motion.div
+        className='mb-grid'
+        variants={shouldReduce ? reducedContainerVariants : containerVariants}
+        initial='hidden'
+        animate='visible'
+      >
         {movies.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} onSelect={onSelect} />
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            onSelect={onSelect}
+            onFavoriteChange={onFavoriteChange}
+            asMotion
+          />
         ))}
         {isFetchingNextPage &&
           Array.from({ length: 4 }).map((_, i) => (
             <SkeletonCard key={`sk-${i}`} />
           ))}
-      </div>
+      </motion.div>
       <div
         ref={sentinelRef}
         style={{ height: 1 }}
