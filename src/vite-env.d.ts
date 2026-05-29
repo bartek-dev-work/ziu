@@ -8,6 +8,7 @@ declare module '*.module.css' {
 interface ImportMetaEnv {
   readonly VITE_TMDB_API_KEY?: string;
   readonly VITE_TMDB_BASE_URL?: string;
+  readonly VITE_PLAUSIBLE_DOMAIN?: string;
 }
 
 interface ImportMeta {

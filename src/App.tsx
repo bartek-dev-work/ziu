@@ -17,6 +17,8 @@ import MultiStepForm from './components/registration/MultiStepForm';
 import AccessibilityDemo from './components/a11y/AccessibilityDemo';
 import { MovieBrowser } from './lab9/components/MovieBrowser';
 import { muiThemeOptions } from './theme/muiTheme';
+// LAB 12 / Zadanie A — analityka behawioralna (Plausible, privacy-first)
+import { trackPageview, trackCtaClick } from './analytics/plausible';
 
 type View = 'todos' | 'dashboard' | 'tailwind' | 'responsive' | 'register' | 'a11y' | 'movies';
 
@@ -39,6 +41,22 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', mode === 'dark');
   }, [mode]);
+
+  // LAB 12 / Zadanie A — pageview na każdą zmianę widoku (wirtualne trasy SPA).
+  // Pokrywa wszystkie "trasy" projektu: /, /dashboard, /register, /movies, ...
+  useEffect(() => {
+    trackPageview(view);
+  }, [view]);
+
+  // Centralna obsługa zmiany widoku — pozwala dorzucić zdarzenie CTA Click
+  // dokładnie wtedy, gdy użytkownik wchodzi w lejek rejestracji.
+  const handleViewChange = (next: View) => {
+    if (next === 'register' && view !== 'register') {
+      // Zdarzenie niestandardowe #1: kliknięcie głównego CTA (start rejestracji)
+      trackCtaClick('view-switcher');
+    }
+    setView(next);
+  };
 
   const handleAdd = (title: string) => {
     dispatch({ type: 'ADD', payload: title });
@@ -68,7 +86,7 @@ export default function App() {
       <ToggleButtonGroup
         value={view}
         exclusive
-        onChange={(_, v) => v && setView(v)}
+        onChange={(_, v) => v && handleViewChange(v)}
         size='small'
         sx={{ bgcolor: 'background.paper', boxShadow: 2 }}
       >

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIU LAB 12 — Zadanie B · Analiza sesji</title>
+  <!-- Kod startowy z konspektu: wczytanie CSV w przeglądarce przez PapaParse -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <style>
+    :root { --brand: #0043ff; --bg: #f4f6fb; --ok: #16a34a; --warn: #f8b914; --bad: #dc2626; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Arial, sans-serif; margin: 0; background: var(--bg); color: #111; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { color: var(--brand); font-size: 22px; }
+    h2 { margin-top: 40px; font-size: 18px; border-bottom: 2px solid var(--brand); padding-bottom: 6px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-top: 16px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+    th { background: #e8eeff; color: var(--brand); }
+    .muted { color: #6b7280; font-size: 13px; }
+    /* prosty wykres słupkowy (bez dodatkowych bibliotek) */
+    .bar-row { display: grid; grid-template-columns: 90px 1fr 120px; align-items: center; gap: 12px; margin: 8px 0; }
+    .bar-track { background: #e5e7eb; border-radius: 6px; height: 26px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--brand), #4f7bff); display: flex; align-items: center; justify-content: flex-end; color: #fff; font-size: 12px; padding-right: 8px; }
+    .bar-fill.bounce { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .drop { color: var(--bad); font-weight: 600; }
+    .note { background: #fff8e6; border-left: 4px solid var(--warn); padding: 12px 16px; border-radius: 6px; margin-top: 12px; font-size: 14px; }
+    code { background: #eef; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ZIU LAB 12 — Zadanie B · Analiza zachowań użytkowników</h1>
+    <p class="muted">Plik: <code>sessions_lab12.csv</code> · dane zanonimizowane/syntetyczne · pełne wyniki także w konsoli DevTools (<code>console.table</code>).</p>
+
+    <h2>Pytanie 1 — bounce rate per strona</h2>
+    <div class="card" id="q1"></div>
+
+    <h2>Pytanie 2 — drop-off formularza (krok po kroku)</h2>
+    <div class="card" id="q2"></div>
+
+    <h2>Pytanie 3 — TOP 5 klikanych elementów</h2>
+    <div class="card" id="q3"></div>
+  </div>
+
+  <script>
+    // ── Kod startowy z konspektu ────────────────────────────────────────────
+    async function loadCSV(path) {
+      const text = await fetch(path).then((r) => r.text());
+      return Papa.parse(text, { header: true, dynamicTyping: true, skipEmptyLines: true }).data;
+    }
+
+    // ── Pytanie 1 ─────────────────────────────────────────────────────────────
+    function bounceRateByPage(data) {
+      const stats = {};
+      for (const row of data) {
+        if (!stats[row.page]) stats[row.page] = { total: 0, bounced: 0 };
+        stats[row.page].total++;
+        if (row.bounce === true || row.bounce === 'true') stats[row.page].bounced++;
+      }
+      return Object.entries(stats)
+        .map(([page, s]) => ({ page, total: s.total, bounced: s.bounced, bounceRate: ((s.bounced / s.total) * 100).toFixed(1) + '%' }))
+        .sort((a, b) => parseFloat(b.bounceRate) - parseFloat(a.bounceRate));
+    }
+
+    // ── Pytanie 2 ─────────────────────────────────────────────────────────────
+    function formDropOff(data) {
+      const formRows = data.filter((r) => r.page === 'form' && r.form_step_reached);
+      const total = formRows.length;
+      const result = {};
+      for (let step = 1; step <= 4; step++) {
+        const reached = formRows.filter((r) => Number(r.form_step_reached) >= step).length;
+        result[`Krok ${step}`] = `${((reached / total) * 100).toFixed(1)}% (${reached}/${total})`;
+      }
+      return result;
+    }
+
+    // ── Pytanie 3 ─────────────────────────────────────────────────────────────
+    function topClicks(data, n = 5) {
+      const freq = {};
+      for (const row of data) {
+        if (row.element_clicked) freq[row.element_clicked] = (freq[row.element_clicked] || 0) + 1;
+      }
+      return Object.entries(freq)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, n)
+        .map(([element, count]) => ({ element, count }));
+    }
+
+    // ── Renderowanie do DOM ─────────────────────────────────────────────────
+    function renderBounce(rows) {
+      const max = Math.max(...rows.map((r) => parseFloat(r.bounceRate)));
+      const worst = rows[0];
+      const bars = rows.map((r) => {
+        const v = parseFloat(r.bounceRate);
+        return `<div class="bar-row"><div>${r.page}</div>
+          <div class="bar-track"><div class="bar-fill bounce" style="width:${(v / max) * 100}%">${r.bounceRate}</div></div>
+          <div class="muted">${r.bounced}/${r.total}</div></div>`;
+      }).join('');
+      document.getElementById('q1').innerHTML = bars +
+        `<div class="note"><b>Wniosek:</b> najwyższy bounce rate ma strona <b>${worst.page}</b> (${worst.bounceRate}).
+         Użytkownicy wchodzą na stronę startową i wychodzą bez interakcji — sygnał słabego dopasowania
+         treści powyżej linii zagięcia lub mało widocznego CTA.</div>`;
+    }
+
+    function renderDropOff(obj) {
+      const steps = Object.entries(obj).map(([k, v]) => {
+        const pct = parseFloat(v);
+        const count = v.match(/\((\d+)\//)[1];
+        return { step: k, pct, count };
+      });
+      let prev = 100, prevLabel = 'Krok 1', worstDrop = { from: '', to: '', drop: 0 };
+      const bars = steps.map((s, i) => {
+        const drop = (prev - s.pct);
+        if (i > 0 && drop > worstDrop.drop) worstDrop = { from: prevLabel, to: s.step, drop };
+        prev = s.pct; prevLabel = s.step;
+        return `<div class="bar-row"><div>${s.step}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%">${s.pct.toFixed(1)}%</div></div>
+          <div class="muted">${s.count} sesji${i > 0 && drop > 0 ? ` · <span class="drop">−${drop.toFixed(1)} pp</span>` : ''}</div></div>`;
+      }).join('');
+      document.getElementById('q2').innerHTML = bars +
+        `<div class="note"><b>Największy drop-off:</b> przejście <b>${worstDrop.from} → ${worstDrop.to}</b> traci
+         <b>${worstDrop.drop.toFixed(1)} pp</b> użytkowników. To pierwszy realny próg porzucenia formularza —
+         tu warto skierować iterację (Zadanie C).</div>`;
+    }
+
+    function renderTopClicks(rows) {
+      const body = rows.map((r, i) => `<tr><td>${i + 1}</td><td><code>${r.element}</code></td><td>${r.count}</td></tr>`).join('');
+      document.getElementById('q3').innerHTML =
+        `<table><thead><tr><th>#</th><th>Element</th><th>Liczba kliknięć</th></tr></thead><tbody>${body}</tbody></table>`;
+    }
+
+    // ── Start ─────────────────────────────────────────────────────────────────
+    (async () => {
+      const data = await loadCSV('sessions_lab12.csv');
+      console.log(`Wczytano ${data.length} sesji`);
+
+      const q1 = bounceRateByPage(data);
+      const q2 = formDropOff(data);
+      const q3 = topClicks(data, 5);
+
+      console.table(q1);
+      console.table(q2);
+      console.table(q3);
+
+      renderBounce(q1);
+      renderDropOff(q2);
+      renderTopClicks(q3);
+    })();
+  </script>
+</body>
+</html>

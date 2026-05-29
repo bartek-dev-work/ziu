@@ -4,6 +4,8 @@ import { Step2 } from './Step2';
 import { Step3 } from './Step3';
 import { Step1Data, Step2Data } from './schemas';
 import styles from './registration.module.css';
+// LAB 12 / Zadanie A — zdarzenia niestandardowe lejka rejestracji
+import { trackFormAbandon, trackFormSubmit } from '../../analytics/plausible';
 
 type StepNum = 1 | 2 | 3;
 
@@ -35,9 +37,28 @@ export default function MultiStepForm() {
   const [submitted, setSubmitted] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
+  // LAB 12 / Zadanie A — śledzenie porzucenia formularza.
+  // Refy są aktualizowane synchronicznie, by cleanup unmountu (raz, przy
+  // odmontowaniu) odczytał ostatni krok i to, czy doszło do wysłania.
+  const lastStepRef = useRef<StepNum>(1);
+  const submittedRef = useRef(false);
+  lastStepRef.current = currentStep;
+  submittedRef.current = submitted;
+
   useEffect(() => {
     headingRef.current?.focus();
   }, [currentStep, submitted]);
+
+  // Zdarzenie niestandardowe #2: porzucenie formularza.
+  // Jeśli komponent zostaje odmontowany (zmiana widoku / opuszczenie ekranu)
+  // bez wysłania, raportujemy ostatni osiągnięty krok — dane do analizy drop-off.
+  useEffect(() => {
+    return () => {
+      if (!submittedRef.current) {
+        trackFormAbandon(lastStepRef.current);
+      }
+    };
+  }, []);
 
   const handleStep1Complete = (data: Step1Data) => {
     setStep1(data);
@@ -64,6 +85,9 @@ export default function MultiStepForm() {
     if (!step1 || !step2) return;
     const res = await registerUser({ step1, step2 });
     if (res.status === 200) {
+      // Zdarzenie niestandardowe #3: udana konwersja (submit).
+      // Nie przesyłamy treści pól — wyłącznie fakt i metoda (minimalizacja RODO).
+      trackFormSubmit('multi-step');
       setSubmitted(true);
       return;
     }
